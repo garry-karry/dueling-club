@@ -305,6 +305,7 @@
   let selected = packs[0].id;
   root.innerHTML = [
     '<div class="pm-switches" id="warmupPacks" role="group" aria-label="Warm-up categories"></div>',
+    '<p class="pm-hint" id="warmupPackHelp" aria-live="polite"></p>',
     '<div class="pm-actions">',
       '<button type="button" class="pm-btn pm-primary" id="warmupNext">🎲 <span class="ru-only">Новая карточка</span><span class="en-only">New card</span></button>',
       '<button type="button" class="pm-btn" id="warmupReset">↺ <span class="ru-only">Сбросить набор</span><span class="en-only">Reset set</span></button>',
@@ -313,6 +314,13 @@
     '<div class="pm-current" id="warmupCurrent" hidden>',
       '<div class="pm-eyebrow"><span class="ru-only">Вопрос на общий звонок</span><span class="en-only">Question for the group call</span></div>',
       '<h3 id="warmupQuestion"></h3>',
+      '<div id="warmup15Timer" class="pm-micro-timer" hidden>',
+        '<span class="ru-only">Ответ за 15 секунд</span><span class="en-only">15-second response</span>',
+        '<strong id="warmup15Value" class="pm-micro-readout" role="timer" aria-label="Seconds remaining">0:15</strong>',
+        '<button type="button" class="pm-btn pm-primary" id="warmup15Start">▶ <span class="ru-only">Старт</span><span class="en-only">Start</span></button>',
+        '<button type="button" class="pm-btn" id="warmup15Reset">↺ <span class="ru-only">Сброс</span><span class="en-only">Reset</span></button>',
+        '<span id="warmup15Notice" role="status" class="pm-micro-notice"></span>',
+      '</div>',
       '<div id="warmupTrapButtons" class="pm-choices" hidden><button type="button" class="pm-btn pm-choice" data-choice="trap">✕ <span class="ru-only">Ловушка</span><span class="en-only">Trap</span></button><button type="button" class="pm-btn pm-choice" data-choice="good">✓ <span class="ru-only">Хороший ход</span><span class="en-only">Good move</span></button></div><button type="button" class="pm-btn pm-reveal" id="warmupReveal">💡 <span class="ru-only">Показать ориентир после ответов</span><span class="en-only">Reveal reference after responses</span></button>',
       '<div class="pm-reference" id="warmupReference" hidden><h4><span class="ru-only">Один из возможных ответов</span><span class="en-only">One possible answer</span></h4><p id="warmupRefText"></p></div>',
     '</div>',
@@ -326,9 +334,54 @@
   const reference=document.getElementById("warmupReference");
   const reveal=document.getElementById("warmupReveal");
   const trapButtons=document.getElementById("warmupTrapButtons");
+  const micro=document.getElementById("warmup15Timer");
+  const microStart=document.getElementById("warmup15Start");
+  const microReset=document.getElementById("warmup15Reset");
+  const microReadout=document.getElementById("warmup15Value");
+  const microNotice=document.getElementById("warmup15Notice");
+  let microSeconds=15, microRunning=false, microUntil=0, microInterval=null;
+  const help={
+    rewrite:["Прочитайте неудачную фразу и предложите более точную без обещаний за смежные отделы.","Read an unhelpful CS phrase and rewrite it without promises on behalf of another team."],
+    quick:["Покажите ситуацию, запустите 15 секунд и попросите одного или нескольких участников ответить вслух. После отсчёта откройте ориентир.","Show the situation, start the 15-second countdown and invite one or more spoken replies. Reveal the reference after time is up."],
+    fact:["Назовите наблюдаемый факт и отдельно - предположение. После ответов покажите пояснение.","Identify the observable fact, then the inference. Reveal the explanation after the discussion."],
+    trap:["Выберите «Ловушка» или «Хороший ход», обоснуйте ответ и только затем проверьте пояснение.","Choose “Trap” or “Good move”, explain your reasoning, then review the feedback."]
+  };
+  function paintMicro(){
+    microReadout.textContent="0:"+String(microSeconds).padStart(2,"0");
+    microReadout.classList.toggle("pm-expired",microSeconds===0);
+    microStart.replaceChildren(bi(
+      microRunning?"Пауза":microSeconds===0?"Повторить":"Старт",
+      microRunning?"Pause":microSeconds===0?"Restart":"Start"
+    ));
+    microNotice.replaceChildren(microSeconds===0?bi("Время вышло - обсудите ответ","Time is up - discuss the reply"):document.createTextNode(""));
+  }
+  function stopMicro(){
+    if(microInterval!==null){clearInterval(microInterval);microInterval=null;}
+    microRunning=false;
+  }
+  function resetMicro(){stopMicro();microSeconds=15;microUntil=0;paintMicro();}
+  function tickMicro(){
+    microSeconds=Math.max(0,Math.ceil((microUntil-Date.now())/1000));
+    if(microSeconds===0)stopMicro();
+    paintMicro();
+  }
+  microStart.addEventListener("click",()=>{
+    if(selected!=="quick"||!states[selected].current)return;
+    if(microRunning){tickMicro();stopMicro();paintMicro();return;}
+    if(microSeconds===0)microSeconds=15;
+    microRunning=true;
+    microUntil=Date.now()+microSeconds*1000;
+    microInterval=setInterval(tickMicro,120);
+    paintMicro();
+  });
+  microReset.addEventListener("click",resetMicro);
   function refresh(){
     const state=states[selected];
     const total=packs.find(p=>p.id===selected).items.length;
+    const tip=help[selected];
+    document.getElementById("warmupPackHelp").replaceChildren(bi(tip[0],tip[1]));
+    micro.hidden=selected!=="quick" || !state.current;
+    paintMicro();
     document.getElementById("warmupCount").replaceChildren(bi(state.used.size+" / "+total+" заданий",state.used.size+" / "+total+" cards"));
     next.disabled=state.used.size>=total;
     switches.querySelectorAll("button").forEach(b=>{const on=b.dataset.pack===selected;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
@@ -363,10 +416,11 @@
     const button=document.createElement("button");
     button.type="button";button.className="pm-category";button.dataset.pack=pack.id;
     button.append(document.createTextNode(pack.icon+" "),bi(pack.label.ru,pack.label.en));
-    button.addEventListener("click",()=>{selected=pack.id;refresh();});
+    button.addEventListener("click",()=>{resetMicro();selected=pack.id;refresh();});
     switches.append(button);
   }
   next.addEventListener("click",()=>{
+    resetMicro();
     const pack=packs.find(p=>p.id===selected),state=states[selected];
     const available=pack.items.filter((_,i)=>!state.used.has(i));
     if(!available.length)return;
@@ -375,7 +429,7 @@
     state.choiceOrder=selected==="trap"?shuffle(["trap","good"]):null;
     refresh();
   });
-  reset.addEventListener("click",()=>{states[selected]={used:new Set(),current:null,revealed:false,answer:null,choiceOrder:null};refresh();});
+  reset.addEventListener("click",()=>{resetMicro();states[selected]={used:new Set(),current:null,revealed:false,answer:null,choiceOrder:null};refresh();});
   trapButtons.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
     const state=states[selected];
     if(!state.current||state.revealed)return;
