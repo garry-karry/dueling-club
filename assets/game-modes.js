@@ -317,8 +317,16 @@ function shuffleOptions(length){
  return order;
 }
 let mode="detective";
-const session={detective:{active:false,round:0},chat:{active:false,round:0}};
-const totalRounds=3; // 3-min briefing + 3x5-min rounds + 3-min in-room debrief + 2-min plenary = 23 min.
+const stages=[
+ {minutes:3,label:{ru:"Подготовка и распределение ролей",en:"Preparation and role allocation"}},
+ {minutes:5,label:{ru:"Раунд 1 - первая ситуация",en:"Round 1 - first case"},round:1},
+ {minutes:5,label:{ru:"Раунд 2 - новая ситуация",en:"Round 2 - new case"},round:2},
+ {minutes:5,label:{ru:"Раунд 3 - закрепление",en:"Round 3 - practice"},round:3},
+ {minutes:3,label:{ru:"Разбор внутри комнаты",en:"In-room debrief"}},
+ {minutes:2,label:{ru:"Общий разбор после возвращения",en:"Main-call debrief"}}
+];
+const session={detective:{active:false,stage:0,round:0},chat:{active:false,stage:0,round:0}};
+const totalRounds=3; // 3+5+5+5+3+2 = 23 minutes.
 const instructions={
  detective:{
   ru:"Наблюдатель показывает ситуацию. CS выбирает два вопроса и объясняет, какой интерес проверяет. Заказчик отвечает в роли клиента, опираясь только на вводную. После каждого раунда обсудите, как изменилось понимание запроса.",
@@ -364,8 +372,10 @@ root.innerHTML=[
   '<p id="gameInstructions" class="pm-hint"></p>',
   '<div class="pm-actions"><button type="button" class="pm-btn pm-primary" id="gameSessionStart">▶ <span class="ru-only">Начать сессию из 3 раундов</span><span class="en-only">Start 3-round session</span></button>',
     '<button type="button" class="pm-btn" id="gameSessionStop" hidden><span class="ru-only">Завершить сессию</span><span class="en-only">End session</span></button>',
+    '<button type="button" class="pm-btn pm-primary" id="gameSessionStep" hidden><span class="ru-only">Следующий этап</span><span class="en-only">Next stage</span></button>',
     '<span id="gameSessionProgress" class="pm-counter" role="status" aria-live="polite"></span></div>',
-  '<p class="pm-section-note"><span class="ru-only">Таймер в шапке управляется вручную. Подбор карточек случаен, без повторов до сброса. Для свободной практики не запускайте сессию.</span><span class="en-only">Control the header timer manually. Cases are random without repeats until reset. For free practice, leave the session off.</span></p>',
+  '<p id="gameStageNote" class="pm-session-stage" hidden aria-live="polite"></p>',
+  '<p class="pm-section-note"><span class="ru-only">При переходе на этап выставляется нужная длительность в таймере шапки. Нажмите «Старт» в шапке вручную. Если предыдущий таймер ещё идёт, сначала остановите его. Для свободной практики сессию запускать не нужно.</span><span class="en-only">Each stage presets the header timer. Press Start in the header manually. If the previous timer is running, pause or reset it first. You can also practice without a session.</span></p>',
 '</section>',
 '<div class="pm-actions"><button type="button" class="pm-btn pm-primary" id="gameNext">🎲 <span class="ru-only">Новая ситуация</span><span class="en-only">New situation</span></button><button type="button" class="pm-btn" id="gameReset">↺ <span class="ru-only">Сбросить</span><span class="en-only">Reset</span></button><span class="pm-counter" id="gameCount"></span></div>',
 '<article class="pm-current" id="gameCard" hidden><div class="pm-eyebrow" id="gameType"></div><h3 id="gameTitle"></h3><p class="pm-context" id="gameContext"></p><div id="gameArea"></div></article>',
@@ -374,6 +384,8 @@ root.innerHTML=[
 const next=document.getElementById("gameNext"),reset=document.getElementById("gameReset"),card=document.getElementById("gameCard"),area=document.getElementById("gameArea");
 const startSession=document.getElementById("gameSessionStart");
 const stopSession=document.getElementById("gameSessionStop");
+const nextStage=document.getElementById("gameSessionStep");
+const stageNote=document.getElementById("gameStageNote");
 const progress=document.getElementById("gameSessionProgress");
 const roomDebrief=document.getElementById("gameRoomDebrief");
 const roomQuestions=document.getElementById("gameRoomQuestions");
@@ -446,33 +458,55 @@ function renderQuestions(container,items,cls){
   container.append(div);
  });
 }
+function presetStageTimer(stage){
+ const sel=document.getElementById("htMinutesSelect");
+ if(!sel||typeof window.setTimerMinutes!=="function")return;
+ // Never alter the user's running header timer: stage navigation is manual.
+ if(typeof timerRunning!=="undefined"&&timerRunning){
+   stageNote.replaceChildren(bi("Таймер ещё идёт: остановите его вручную перед новым этапом.","Timer is still running: pause it before starting the next stage."));
+   return;
+ }
+ sel.value=String(stage.minutes);
+ window.setTimerMinutes(sel);
+}
 function renderSession(){
  const status=session[mode];
  text(document.getElementById("gameInstructions"),instructions[mode]);
  startSession.hidden=status.active;
  stopSession.hidden=!status.active;
+ nextStage.hidden=!status.active || status.stage>=stages.length-1;
  progress.replaceChildren(status.active
-  ? bi("Раунд "+status.round+" из "+totalRounds+" (23 минуты на сессию)","Round "+status.round+" of "+totalRounds+" (23-minute session)")
-  : bi("Свободный режим или сессия из 3 раундов","Free mode or 3-round session"));
+  ? bi("Раунд "+status.round+" из "+totalRounds, "Round "+status.round+" of "+totalRounds)
+  : bi("Свободный режим или сессия на 23 минуты","Free practice or a 23-minute session"));
+ if(status.active){
+   const stage=stages[status.stage];
+   stageNote.hidden=false;
+   stageNote.replaceChildren(bi(
+     "Этап "+(status.stage+1)+"/6 · "+stage.minutes+" мин: "+stage.label.ru,
+     "Stage "+(status.stage+1)+"/6 · "+stage.minutes+" min: "+stage.label.en
+   ));
+ } else stageNote.hidden=true;
  if(groupDebrief)renderQuestions(groupDebrief,banks[mode].group,"dq");
- roomDebrief.hidden=!pools[mode].current;
+ roomDebrief.hidden=!pools[mode].current || (status.active && (status.stage===0||status.stage===5));
  renderQuestions(roomQuestions,banks[mode].room,"pm-room-question");
 }
+
 function drawCase(){
  const state=pools[mode],deck=mode==="detective"?detective:chat;
- if(session[mode].active && session[mode].round>=totalRounds)return;
+ if(session[mode].active && (session[mode].stage===0 || session[mode].stage>=4 || session[mode].round>=totalRounds))return;
  const possibilities=deck.filter((_,i)=>!state.used.has(i));if(!possibilities.length)return;
  const c=possibilities[Math.floor(Math.random()*possibilities.length)];
  state.used.add(deck.indexOf(c));state.current=c;state.revealed=false;state.chosen=new Set();
  state.optionOrder=mode==="detective"?shuffleOptions(c.options.length):null;state.reply="";
- if(session[mode].active)session[mode].round++;
+ if(session[mode].active)session[mode].round=stages[session[mode].stage].round;
  render();
 }
 function render(){
  const state=pools[mode],deck=mode==="detective"?detective:chat;
  document.querySelectorAll("#gameModesLab [data-mode]").forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
  document.getElementById("gameCount").replaceChildren(bi(state.used.size+" / "+deck.length+" ситуаций",state.used.size+" / "+deck.length+" situations"));
- next.disabled=state.used.size>=deck.length || (session[mode].active && session[mode].round>=totalRounds);
+ next.hidden=session[mode].active;
+ next.disabled=state.used.size>=deck.length;
  next.replaceChildren(bi(
    session[mode].active ? "Следующая ситуация" : "Новая ситуация",
    session[mode].active ? "Next round" : "New situation"
@@ -487,18 +521,26 @@ function render(){
 root.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;render();}));
 next.addEventListener("click",drawCase);
 startSession.addEventListener("click",()=>{
- session[mode]={active:true,round:0};
- // A fresh set of session cases; free-play progress remains separate from other mode.
+ session[mode]={active:true,stage:0,round:0};
+ // Three nonrepeating cases in a fresh session; no server or persistence.
  pools[mode]={used:new Set(),current:null,chosen:new Set(),revealed:false,optionOrder:null,reply:""};
- drawCase();
+ render();
+ presetStageTimer(stages[0]);
+});
+nextStage.addEventListener("click",()=>{
+ const status=session[mode];if(!status.active||status.stage>=stages.length-1)return;
+ status.stage++;
+ if(stages[status.stage].round){drawCase();}
+ else render();
+ presetStageTimer(stages[status.stage]);
 });
 stopSession.addEventListener("click",()=>{
- session[mode]={active:false,round:0};
+ session[mode]={active:false,stage:0,round:0};
  render();
 });
 reset.addEventListener("click",()=>{
  pools[mode]={used:new Set(),current:null,chosen:new Set(),revealed:false,optionOrder:null,reply:""};
- session[mode]={active:false,round:0};
+ session[mode]={active:false,stage:0,round:0};
  render();
 });
 render();
