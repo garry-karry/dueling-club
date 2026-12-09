@@ -1,7 +1,7 @@
 # Новые форматы Дуэльного клуба / Dueling Club practice modes
 
 **Scope:** internal EvenBetter Customer Success training only, not public AM Academy.
-**Updated:** 2026-11-21.
+**Updated:** 2026-12-09.
 
 ## Start of the call / Разминка (5 min)
 
@@ -13,11 +13,24 @@ Four packs, six bilingual cards each:
 - «Факт или интерпретация?» / Fact or interpretation?
 - «Ловушка или хороший ход?» / Trap or good move? - participants choose a classification and get a short explanation.
 
-Avoid personal scoring, unverified launch dates, commercial promises or fabricated production states.
+In **15-second response / Ответ за 15 секунд**, press Start on the standalone countdown (Pause/Reset available). It does not change the page's main scenario timer. Other packs provide contextual instructions. Avoid personal scoring, unverified launch dates, commercial promises or fabricated production states.
 
-## Breakout rooms / Игровые режимы (5-7 min)
+## Breakout rooms / Игровые режимы (23-minute structured session or free practice)
 
-Each room has a client, CS and observer. The new **Игровые режимы / Game modes** tab offers two modes, each with twelve fictional RU/EN situations.
+Each room has a client, CS and observer. **Игровые режимы / Game modes** offers two modes, each with twelve fictional RU/EN situations. Select **Start 3-round session** for a guided 23-minute flow, or use **New situation** for a free exercise. The observer guides the practice in the breakout room.
+
+**23-minute suggested flow** (not a mandatory company-wide requirement):
+
+| Stage | Minutes | Actions |
+| --- | ---: | --- |
+| Preparation | 3 | Assign roles, explain the rules and open the mode-specific instructions. |
+| Round 1 | 5 | Draw a random case and practise. |
+| Round 2 | 5 | Draw a second different case and practise. |
+| Round 3 | 5 | Draw a third different case and practise. |
+| In-room debrief | 3 | Use the three observer questions specifically for the selected mode. |
+| Group debrief | 2 | Share key applied techniques on the main call - never publicly rank people. |
+
+Use **Next stage** to advance through these steps. The header timer is preset to the stage's minutes **only when it is not already running**; press Start manually for each stage. The page never automatically sends Teams messages, moves breakout rooms or starts the timer. Do not advance to the next round until the current discussion has finished. The guided session uses three distinct cards from the 12-card deck; other cards remain available in free practice.
 
 ### Детектив интересов / Interest Detective
 1. The team receives a client situation.
@@ -31,6 +44,10 @@ Each room has a client, CS and observer. The new **Игровые режимы /
 3. Reveal the observer checklist and a possible sample reply (not the only correct reply).
 4. Discuss which technique worked, how obligations were handled and what to improve. No automated scoring.
 
+## Debrief banks / Вопросы для разбора
+
+Each game mode now has two separate RU/EN banks of three questions each. **In-room** questions are visible near the drawn case and focus on exactly how the chosen questions or written reply were used. **Main-call** questions appear in the existing debrief block and focus on transferable lessons, with no individual scoring. The eight original roleplay scenarios keep their own original per-scenario questions unchanged.
+
 ## Discussion after returning / Обсуждение после возвращения
 
 Scenario mini-quizzes «Trap or good move?» are deliberately removed from the 8 scenarios; their observer checklists and common debrief questions remain. The main call focuses on:
@@ -40,8 +57,8 @@ Scenario mini-quizzes «Trap or good move?» are deliberately removed from the 8
 
 ## Implementation / Технически
 
-- `assets/warmup-deck.js`: independent packs, no-repeat draw, interactive Trap/Good buttons, answer references.
-- `assets/game-modes.js`: Interest Detective and Chat Duel, session-only state (no network requests), scenario-independent exercises.
+- `assets/warmup-deck.js`: independent packs, no-repeat draw, interactive Trap/Good buttons, answer references, instructions and separate 15-second countdown in the 15-second pack.
+- `assets/game-modes.js`: Interest Detective and Chat Duel, session-only state (no network requests), mode-specific instructions, six-stage guided sessions and two question banks per mode.
 - `assets/game-cases-extra.js`: nine new RU/EN cases per mode, loaded before game-modes.js. Total: 12 per mode (24).
 - `assets/practice-modes.css`: scoped responsive layout.
 - `index.html`: group warm-up replacement, new tab/panel, remove eight scenario mini-quizzes while retaining group debriefs; the **whole footer archive is collapsed by default** in one native details panel.
@@ -52,10 +69,13 @@ Scenario mini-quizzes «Trap or good move?» are deliberately removed from the 8
 
 - [ ] RU/EN toggle affects warm-up, Detective and Chat Duel.
 - [ ] Warm-up has four packs, six cards each, no repeats per pack until reset.
+- [ ] Starting, pausing, completing and resetting the 15-second warm-up timer works without affecting the header timer; switching away or drawing the next question stops it.
 - [ ] Trap/Good selection reveals an explanation and the controls reset on next card.
 - [ ] Detective requires exactly two questions before revealing feedback.
 - [ ] Chat Duel accepts text, shows a rubric after reveal, and never uploads responses.
 - [ ] Twelve cards per game mode without repeats until reset. Confirm all 24 cards have RU/EN text, unique titles and valid content.
+- [ ] Guided session advances 3 min preparation, three 5 min rounds, 3 min room debrief and 2 min plenary; no repeated cases within the session; header timer never resets while running.
+- [ ] Both game modes have separate mode-specific RU/EN observer prompts inside the room and on the main-call screen; original scenario-specific questions are unchanged.
 - [ ] Entire footer archive is initially collapsed; opening it reveals all 12 historical scenarios, with individual entries still expandable.
 - [ ] Existing 8 scenario panels, observer checklists, group discussions and Unexpected Twist still work.
 - [ ] Warm-up 5min and Game modes 7min timer presets do not break 20min scenario phases.
