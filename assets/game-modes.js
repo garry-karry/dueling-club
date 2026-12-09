@@ -317,13 +317,67 @@ function shuffleOptions(length){
  return order;
 }
 let mode="detective";
+const session={detective:{active:false,round:0},chat:{active:false,round:0}};
+const totalRounds=3; // 3-min briefing + 3x5-min rounds + 3-min in-room debrief + 2-min plenary = 23 min.
+const instructions={
+ detective:{
+  ru:"Наблюдатель показывает ситуацию. CS выбирает два вопроса и объясняет, какой интерес проверяет. Заказчик отвечает в роли клиента, опираясь только на вводную. После каждого раунда обсудите, как изменилось понимание запроса.",
+  en:"The observer presents the case. CS picks two questions and explains which interest they test. The client responds in role using the scenario brief. After each round, discuss how your understanding of the request changed."
+ },
+ chat:{
+  ru:"Наблюдатель показывает сообщение. CS пишет собственный ответ, заказчик отмечает, что убедило или насторожило. Затем откройте критерии, сравните формулировки и переходите к следующей ситуации.",
+  en:"The observer shares the message. CS writes a reply; the client notes what built or weakened confidence. Reveal the checklist, compare the wording, then move to the next case."
+ }
+};
+const banks={
+ detective:{
+  room:[
+   ["Какие два вопроса вы задали и какой конкретный интерес проверяли?","Which two questions did you ask and which specific interest were you testing?"],
+   ["Как ответ заказчика изменил первоначальную гипотезу? Какие факты ещё не подтверждены?","How did the client's answer change your original hypothesis? Which facts are still unverified?"],
+   ["Что уточнили бы в следующем раунде, прежде чем предлагать решение?","What would you clarify in the next round before suggesting a solution?"]
+  ],
+  group:[
+   ["Какой конкретный вопрос помог раскрыть интерес клиента? Почему именно он?","Which exact question revealed the client's interest, and why?"],
+   ["Какой вывод вы пересмотрели после ответа заказчика?","Which assumption did you revise after the client's response?"],
+   ["Как примените этот способ уточнения в реальном CS-разговоре?","How would you use this approach in a real CS conversation?"]
+  ]
+ },
+ chat:{
+  room:[
+   ["Какие слова в вашем ответе признали запрос без оправданий или ответной колкости?","Which words acknowledged the client's issue without excuses or a sarcastic reply?"],
+   ["Что в ответе было подтверждённым фактом, а что осталось под вопросом?","What in your reply was verified, and what still needed checking?"],
+   ["Какой конкретный следующий шаг вы обозначили и как на него отреагировал заказчик?","Which specific next step did you offer and how did the client respond?"]
+  ],
+  group:[
+   ["Какую формулировку вы использовали в ответе и как она повлияла на тон разговора?","What wording did you use and how did it affect the tone?"],
+   ["Какое неподтверждённое обещание удалось избежать или исправить?","Which unverified promise did you avoid or revise?"],
+   ["Что вы измените в следующем сообщении похожему клиенту?","What would you change in your next reply to a similar client?"]
+  ]
+ }
+};
 root.innerHTML=[
 '<div class="pm-switches"><button type="button" class="pm-category selected" data-mode="detective">🔎 <span class="ru-only">Детектив интересов</span><span class="en-only">Interest Detective</span></button><button type="button" class="pm-category" data-mode="chat">💬 <span class="ru-only">Чат-дуэль</span><span class="en-only">Chat Duel</span></button></div>',
 '<p class="pm-hint"><span class="ru-only">Для практики в breakout-комнате. Обсудите ответы втроём, после возвращения поделитесь приёмами, которые сработали.</span><span class="en-only">For breakout-room practice. Discuss as a trio, then share successful techniques on the main call.</span></p>',
+'<section class="pm-session" aria-label="23-minute session guide">',
+  '<h3><span class="ru-only">Сессия на 23 минуты</span><span class="en-only">23-minute session</span></h3>',
+  '<p class="pm-session-plan"><span class="ru-only">3 минуты - роли и подготовка · 3 раунда по 5 минут · 3 минуты - разбор в комнате · 2 минуты - выводы на общем звонке.</span><span class="en-only">3 minutes - roles and preparation · 3 rounds of 5 minutes · 3 minutes - in-room debrief · 2 minutes - main-call takeaways.</span></p>',
+  '<p id="gameInstructions" class="pm-hint"></p>',
+  '<div class="pm-actions"><button type="button" class="pm-btn pm-primary" id="gameSessionStart">▶ <span class="ru-only">Начать сессию из 3 раундов</span><span class="en-only">Start 3-round session</span></button>',
+    '<button type="button" class="pm-btn" id="gameSessionStop" hidden><span class="ru-only">Завершить сессию</span><span class="en-only">End session</span></button>',
+    '<span id="gameSessionProgress" class="pm-counter" role="status" aria-live="polite"></span></div>',
+  '<p class="pm-section-note"><span class="ru-only">Таймер в шапке управляется вручную. Подбор карточек случаен, без повторов до сброса. Для свободной практики не запускайте сессию.</span><span class="en-only">Control the header timer manually. Cases are random without repeats until reset. For free practice, leave the session off.</span></p>',
+'</section>',
 '<div class="pm-actions"><button type="button" class="pm-btn pm-primary" id="gameNext">🎲 <span class="ru-only">Новая ситуация</span><span class="en-only">New situation</span></button><button type="button" class="pm-btn" id="gameReset">↺ <span class="ru-only">Сбросить</span><span class="en-only">Reset</span></button><span class="pm-counter" id="gameCount"></span></div>',
-'<article class="pm-current" id="gameCard" hidden><div class="pm-eyebrow" id="gameType"></div><h3 id="gameTitle"></h3><p class="pm-context" id="gameContext"></p><div id="gameArea"></div></article>'
+'<article class="pm-current" id="gameCard" hidden><div class="pm-eyebrow" id="gameType"></div><h3 id="gameTitle"></h3><p class="pm-context" id="gameContext"></p><div id="gameArea"></div></article>',
+'<div id="gameRoomDebrief" class="pm-session pm-room-questions" hidden><h3><span class="ru-only">Разбор внутри breakout-комнаты</span><span class="en-only">In-room debrief</span></h3><div id="gameRoomQuestions"></div></div>'
 ].join("");
 const next=document.getElementById("gameNext"),reset=document.getElementById("gameReset"),card=document.getElementById("gameCard"),area=document.getElementById("gameArea");
+const startSession=document.getElementById("gameSessionStart");
+const stopSession=document.getElementById("gameSessionStop");
+const progress=document.getElementById("gameSessionProgress");
+const roomDebrief=document.getElementById("gameRoomDebrief");
+const roomQuestions=document.getElementById("gameRoomQuestions");
+const groupDebrief=document.querySelector("#games .debrief-list");
 function el(tag,className){const x=document.createElement(tag);if(className)x.className=className;return x;}
 function add(tag,cls,obj,parent){const x=el(tag,cls);if(obj)text(x,obj);parent.append(x);return x;}
 function renderDetective(c,state){
@@ -381,24 +435,71 @@ function renderChat(c,state){
   add("p","",c.sample,block);area.append(block);
  }
 }
+function renderQuestions(container,items,cls){
+ if(!container)return;
+ container.replaceChildren();
+ items.forEach((question,i)=>{
+  const div=el("div",cls);
+  const number=el("span",cls==="dq"?"dq-n":"pm-ordinal");
+  number.textContent=String(i+1);
+  div.append(number,bi(question[0],question[1]));
+  container.append(div);
+ });
+}
+function renderSession(){
+ const status=session[mode];
+ text(document.getElementById("gameInstructions"),instructions[mode]);
+ startSession.hidden=status.active;
+ stopSession.hidden=!status.active;
+ progress.replaceChildren(status.active
+  ? bi("Раунд "+status.round+" из "+totalRounds+" (23 минуты на сессию)","Round "+status.round+" of "+totalRounds+" (23-minute session)")
+  : bi("Свободный режим или сессия из 3 раундов","Free mode or 3-round session"));
+ if(groupDebrief)renderQuestions(groupDebrief,banks[mode].group,"dq");
+ roomDebrief.hidden=!pools[mode].current;
+ renderQuestions(roomQuestions,banks[mode].room,"pm-room-question");
+}
+function drawCase(){
+ const state=pools[mode],deck=mode==="detective"?detective:chat;
+ if(session[mode].active && session[mode].round>=totalRounds)return;
+ const possibilities=deck.filter((_,i)=>!state.used.has(i));if(!possibilities.length)return;
+ const c=possibilities[Math.floor(Math.random()*possibilities.length)];
+ state.used.add(deck.indexOf(c));state.current=c;state.revealed=false;state.chosen=new Set();
+ state.optionOrder=mode==="detective"?shuffleOptions(c.options.length):null;state.reply="";
+ if(session[mode].active)session[mode].round++;
+ render();
+}
 function render(){
  const state=pools[mode],deck=mode==="detective"?detective:chat;
  document.querySelectorAll("#gameModesLab [data-mode]").forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
  document.getElementById("gameCount").replaceChildren(bi(state.used.size+" / "+deck.length+" ситуаций",state.used.size+" / "+deck.length+" situations"));
- next.disabled=state.used.size>=deck.length;
+ next.disabled=state.used.size>=deck.length || (session[mode].active && session[mode].round>=totalRounds);
+ next.replaceChildren(bi(
+   session[mode].active ? "Следующая ситуация" : "Новая ситуация",
+   session[mode].active ? "Next round" : "New situation"
+ ));
+ renderSession();
  card.hidden=!state.current;if(!state.current)return;
  const c=state.current; text(document.getElementById("gameTitle"),c.title);
  text(document.getElementById("gameContext"),c.context);
- text(document.getElementById("gameType"),mode==="detective"?{ru:"Детектив интересов · 5-7 минут",en:"Interest Detective · 5-7 min"}:{ru:"Чат-дуэль · 5 минут",en:"Chat Duel · 5 min"});
+ text(document.getElementById("gameType"),mode==="detective"?{ru:"Детектив интересов · раунд 5 минут",en:"Interest Detective · 5-minute round"}:{ru:"Чат-дуэль · раунд 5 минут",en:"Chat Duel · 5-minute round"});
  area.replaceChildren();if(mode==="detective")renderDetective(c,state);else renderChat(c,state);
 }
 root.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;render();}));
-next.addEventListener("click",()=>{const state=pools[mode],deck=mode==="detective"?detective:chat;
- const possibilities=deck.filter((_,i)=>!state.used.has(i));if(!possibilities.length)return;
- const c=possibilities[Math.floor(Math.random()*possibilities.length)];state.used.add(deck.indexOf(c));state.current=c;state.revealed=false;state.chosen=new Set();
- state.optionOrder=mode==="detective"?shuffleOptions(c.options.length):null;
- state.reply="";render();
+next.addEventListener("click",drawCase);
+startSession.addEventListener("click",()=>{
+ session[mode]={active:true,round:0};
+ // A fresh set of session cases; free-play progress remains separate from other mode.
+ pools[mode]={used:new Set(),current:null,chosen:new Set(),revealed:false,optionOrder:null,reply:""};
+ drawCase();
 });
-reset.addEventListener("click",()=>{pools[mode]={used:new Set(),current:null,chosen:new Set(),revealed:false,optionOrder:null,reply:""};render();});
+stopSession.addEventListener("click",()=>{
+ session[mode]={active:false,round:0};
+ render();
+});
+reset.addEventListener("click",()=>{
+ pools[mode]={used:new Set(),current:null,chosen:new Set(),revealed:false,optionOrder:null,reply:""};
+ session[mode]={active:false,round:0};
+ render();
+});
 render();
 })();
