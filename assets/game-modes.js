@@ -364,9 +364,9 @@ const banks={
  }
 };
 root.innerHTML=[
-'<div class="pm-switches"><button type="button" class="pm-category selected" data-mode="detective">🔎 <span class="ru-only">Детектив интересов</span><span class="en-only">Interest Detective</span></button><button type="button" class="pm-category" data-mode="chat">💬 <span class="ru-only">Чат-дуэль</span><span class="en-only">Chat Duel</span></button></div>',
-'<p class="pm-hint"><span class="ru-only">Для практики в breakout-комнате. Обсудите ответы втроём, после возвращения поделитесь приёмами, которые сработали.</span><span class="en-only">For breakout-room practice. Discuss as a trio, then share successful techniques on the main call.</span></p>',
-'<section class="pm-session" aria-label="23-minute session guide">',
+'<div class="pm-switches"><button type="button" class="pm-category selected" data-mode="detective">🔎 <span class="ru-only">Детектив интересов</span><span class="en-only">Interest Detective</span></button><button type="button" class="pm-category" data-mode="chat">💬 <span class="ru-only">Чат-дуэль</span><span class="en-only">Chat Duel</span></button><button type="button" class="pm-category" data-mode="quest">🧭 <span class="ru-only">Переговорный квест</span><span class="en-only">Negotiation Quest</span></button></div>',
+'<p class="pm-hint" id="gameModesGeneralHint"><span class="ru-only">Для практики в breakout-комнате. Обсудите ответы втроём, после возвращения поделитесь приёмами, которые сработали.</span><span class="en-only">For breakout-room practice. Discuss as a trio, then share successful techniques on the main call.</span></p>',
+'<section class="pm-session" id="gameModesSession" aria-label="23-minute session guide">',
   '<h3><span class="ru-only">Сессия на 23 минуты</span><span class="en-only">23-minute session</span></h3>',
   '<p class="pm-session-plan"><span class="ru-only">3 минуты - роли и подготовка · 3 раунда по 5 минут · 3 минуты - разбор в комнате · 2 минуты - выводы на общем звонке.</span><span class="en-only">3 minutes - roles and preparation · 3 rounds of 5 minutes · 3 minutes - in-room debrief · 2 minutes - main-call takeaways.</span></p>',
   '<p id="gameInstructions" class="pm-hint"></p>',
@@ -377,7 +377,7 @@ root.innerHTML=[
   '<p id="gameStageNote" class="pm-session-stage" hidden aria-live="polite"></p>',
   '<p class="pm-section-note"><span class="ru-only">При переходе на этап выставляется нужная длительность в таймере шапки. Нажмите «Старт» в шапке вручную. Если предыдущий таймер ещё идёт, сначала остановите его. Для свободной практики сессию запускать не нужно.</span><span class="en-only">Each stage presets the header timer. Press Start in the header manually. If the previous timer is running, pause or reset it first. You can also practice without a session.</span></p>',
 '</section>',
-'<div class="pm-actions"><button type="button" class="pm-btn pm-primary" id="gameNext">🎲 <span class="ru-only">Новая ситуация</span><span class="en-only">New situation</span></button><button type="button" class="pm-btn" id="gameReset">↺ <span class="ru-only">Сбросить</span><span class="en-only">Reset</span></button><span class="pm-counter" id="gameCount"></span></div>',
+'<div class="pm-actions" id="gameModesActions"><button type="button" class="pm-btn pm-primary" id="gameNext">🎲 <span class="ru-only">Новая ситуация</span><span class="en-only">New situation</span></button><button type="button" class="pm-btn" id="gameReset">↺ <span class="ru-only">Сбросить</span><span class="en-only">Reset</span></button><span class="pm-counter" id="gameCount"></span></div>',
 '<article class="pm-current" id="gameCard" hidden><div class="pm-eyebrow" id="gameType"></div><h3 id="gameTitle"></h3><p class="pm-context" id="gameContext"></p><div id="gameArea"></div></article>',
 '<div id="gameRoomDebrief" class="pm-session pm-room-questions" hidden><h3><span class="ru-only">Разбор внутри breakout-комнаты</span><span class="en-only">In-room debrief</span></h3><div id="gameRoomQuestions"></div></div>'
 ].join("");
@@ -390,6 +390,10 @@ const progress=document.getElementById("gameSessionProgress");
 const roomDebrief=document.getElementById("gameRoomDebrief");
 const roomQuestions=document.getElementById("gameRoomQuestions");
 const groupDebrief=document.querySelector("#games .debrief-list");
+const otherDebrief=groupDebrief?groupDebrief.closest(".block"):null;
+const generalHint=document.getElementById("gameModesGeneralHint");
+const sessionBox=document.getElementById("gameModesSession");
+const actions=document.getElementById("gameModesActions");
 function el(tag,className){const x=document.createElement(tag);if(className)x.className=className;return x;}
 function add(tag,cls,obj,parent){const x=el(tag,cls);if(obj)text(x,obj);parent.append(x);return x;}
 function renderDetective(c,state){
@@ -502,8 +506,14 @@ function drawCase(){
  render();
 }
 function render(){
- const state=pools[mode],deck=mode==="detective"?detective:chat;
+ const isQuest=mode==="quest";
  document.querySelectorAll("#gameModesLab [data-mode]").forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
+ for(const section of [generalHint,sessionBox,actions,otherDebrief])if(section)section.hidden=isQuest;
+ card.hidden=isQuest;
+ roomDebrief.hidden=isQuest;
+ if(window.NegotiationQuest)window.NegotiationQuest.setActive(isQuest);
+ if(isQuest)return;
+ const state=pools[mode],deck=mode==="detective"?detective:chat;
  document.getElementById("gameCount").replaceChildren(bi(state.used.size+" / "+deck.length+" ситуаций",state.used.size+" / "+deck.length+" situations"));
  next.hidden=session[mode].active;
  next.disabled=state.used.size>=deck.length;
