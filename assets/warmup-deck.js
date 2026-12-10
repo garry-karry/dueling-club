@@ -387,6 +387,12 @@
     ]
   }
 ];
+  // Workshop refresh: append new examples, then draw from the combined pool.
+  // Keep old cards and their feedback unchanged; no repeats until reset.
+  const fresh=(window.DecemberPracticeCases&&window.DecemberPracticeCases.warmup)||{};
+  for(const pack of packs){
+    if(Array.isArray(fresh[pack.id]))pack.items.push(...fresh[pack.id]);
+  }
   const root = document.getElementById("warmupLab");
   if (!root) return;
   const bi = (ru,en) => { const d=document.createDocumentFragment(); for(const [k,s] of [["ru",ru],["en",en]]) {const el=document.createElement("span");el.className=k+"-only";el.textContent=s;d.append(el);}return d; };
