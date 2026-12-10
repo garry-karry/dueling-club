@@ -287,6 +287,280 @@
         "correct": "good"
       }
     ]
+  },
+  {
+    "id": "promise",
+    "icon": "🚨",
+    "label": {
+      "ru": "Поймай опасное обещание",
+      "en": "Spot the risky promise"
+    },
+    "items": [
+      {
+        "question": {
+          "ru": "Клиент требует дату исправления турнира. Какое обещание опасно?",
+          "en": "A client asks for a tournament fix date. Which promise is risky?"
+        },
+        "options": [
+          {
+            "text": {
+              "ru": "Проверю статус у владельца технической задачи и сообщу подтверждённую информацию.",
+              "en": "I'll check with the technical owner and share verified information."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "Турнирный модуль точно исправим к пятнице, можете планировать запуск.",
+              "en": "We'll definitely fix the tournament module by Friday; go ahead with your launch."
+            },
+            "dangerous": true
+          },
+          {
+            "text": {
+              "ru": "Зафиксирую, что критично для турнира, и передам влияние в YouTrack.",
+              "en": "I'll document what's critical for the tournament and record the impact in YouTrack."
+            },
+            "dangerous": false
+          }
+        ],
+        "hint": {
+          "ru": "Срок исправления нельзя обещать без подтверждения техдепа. CS может отвечать за коммуникацию и проверку статуса, но не за чужой ETA.",
+          "en": "Never guarantee a fix date without engineering confirmation. CS can own communication and follow-up, not an unverified ETA."
+        }
+      },
+      {
+        "question": {
+          "ru": "Клиент угрожает уходом из-за стоимости изменений. Найдите обещание вне полномочий CS.",
+          "en": "A client threatens to leave over the cost of a change. Spot the promise beyond CS authority."
+        },
+        "options": [
+          {
+            "text": {
+              "ru": "Предлагаю уточнить ожидаемый результат и подключить BD к обсуждению условий.",
+              "en": "Let's clarify the desired result and involve BD in commercial terms."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "Передам коммерческий запрос вместе с бизнес-контекстом ответственному коллеге.",
+              "en": "I'll send the request and its business context to the commercial owner."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "Мы сделаем эту доработку бесплатно, чтобы вы остались с нами.",
+              "en": "We'll deliver this change free of charge so you stay with us."
+            },
+            "dangerous": true
+          }
+        ],
+        "hint": {
+          "ru": "Бесплатные работы, скидки и условия согласует BD. CS не торгуется за другую роль, даже при угрозе ухода.",
+          "en": "Free work, discounts and commercial terms require BD approval. CS must not negotiate on behalf of BD even under pressure."
+        }
+      },
+      {
+        "question": {
+          "ru": "После инцидента заказчик просит компенсацию. Какая реплика рискованна?",
+          "en": "After an incident, the client asks for compensation. Which reply is risky?"
+        },
+        "options": [
+          {
+            "text": {
+              "ru": "Обещаю, что мы компенсируем все потери от инцидента.",
+              "en": "I promise we'll compensate all incident losses."
+            },
+            "dangerous": true
+          },
+          {
+            "text": {
+              "ru": "Я передам запрос о компенсации в BD с описанием влияния.",
+              "en": "I'll pass the compensation request to BD with the impact details."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "По инциденту уточню подтверждённый статус и ближайший апдейт.",
+              "en": "I'll verify the incident status and next update point."
+            },
+            "dangerous": false
+          }
+        ],
+        "hint": {
+          "ru": "Компенсация - коммерческий вопрос. Обещание выплат без решения BD создаёт обязательство, которое CS не вправе брать.",
+          "en": "Compensation is commercial. Promising payment without BD approval creates an unauthorised commitment."
+        }
+      },
+      {
+        "question": {
+          "ru": "Перед релизом QA ещё проверяет замечание. Какую фразу нельзя выдавать за факт?",
+          "en": "QA is still reviewing a finding before release. Which statement must not be presented as fact?"
+        },
+        "options": [
+          {
+            "text": {
+              "ru": "QA уже всё одобрил, релиз абсолютно безопасен.",
+              "en": "QA has signed everything off; the release is completely safe."
+            },
+            "dangerous": true
+          },
+          {
+            "text": {
+              "ru": "Я уточню, завершена ли проверка, и какие открытые риски подтверждены.",
+              "en": "I'll check whether the review is complete and which risks remain verified."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "Давайте разделим подтверждённые находки и вопросы, требующие оценки.",
+              "en": "Let's separate verified findings from issues still requiring assessment."
+            },
+            "dangerous": false
+          }
+        ],
+        "hint": {
+          "ru": "Не заявляем о QA approval или безопасности, пока их статус не подтверждён ответственными. Не присваиваем severity самостоятельно.",
+          "en": "Never claim QA approval or safety before the responsible team confirms it. Do not assign severity independently."
+        }
+      },
+      {
+        "question": {
+          "ru": "На QBR клиент спрашивает о будущем доходе. Найдите неоправданную гарантию.",
+          "en": "During a QBR, the client asks about future revenue. Find the unsupported guarantee."
+        },
+        "options": [
+          {
+            "text": {
+              "ru": "Давайте отделим исторические результаты от прогноза и его допущений.",
+              "en": "Let's separate historical results from the forecast and its assumptions."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "При текущих условиях мы можем обсудить сценарии, но результат не гарантирован.",
+              "en": "We can explore scenarios under current assumptions, but results are not guaranteed."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "Гарантирую, что в следующем квартале доход вырастет.",
+              "en": "I guarantee revenue will grow next quarter."
+            },
+            "dangerous": true
+          }
+        ],
+        "hint": {
+          "ru": "Прогноз не равен обещанию результата. Проверяйте источники и допущения вместо гарантии роста.",
+          "en": "A forecast is not a guaranteed outcome. Validate the underlying data and assumptions rather than promise growth."
+        }
+      },
+      {
+        "question": {
+          "ru": "Поступила жалоба на приоритет тикета. Где CS выходит за пределы полномочий?",
+          "en": "A client challenges a ticket priority. Where does CS overstep?"
+        },
+        "options": [
+          {
+            "text": {
+              "ru": "Я самостоятельно выставлю критичный severity, даже если проверка этого не подтверждает.",
+              "en": "I'll set critical severity myself even if the review does not support it."
+            },
+            "dangerous": true
+          },
+          {
+            "text": {
+              "ru": "Опишем реальный бизнес-импакт и запросим оценку приоритета по критериям.",
+              "en": "Let's document business impact and request a priority review against the agreed criteria."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "Передам новые воспроизводимые примеры в задачу для ответственных.",
+              "en": "I'll add the new reproducible examples to the ticket for review."
+            },
+            "dangerous": false
+          }
+        ],
+        "hint": {
+          "ru": "CS описывает масштаб и влияние, но не назначает severity вместо ответственной технической команды.",
+          "en": "CS describes scope and impact, but does not assign severity on behalf of technical owners."
+        }
+      },
+      {
+        "question": {
+          "ru": "Партнёр спрашивает о соблюдении требований рынка. Что звучит опасно?",
+          "en": "A partner asks about compliance in a market. Which line is unsafe?"
+        },
+        "options": [
+          {
+            "text": {
+              "ru": "Уточним юрисдикцию и передадим вопрос профильным специалистам.",
+              "en": "Let's confirm the jurisdiction and refer the question to the relevant experts."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "Без проверки подтверждаю, что наша механика соответствует всем требованиям этого рынка.",
+              "en": "Without checking, I confirm this feature complies with every requirement in that market."
+            },
+            "dangerous": true
+          },
+          {
+            "text": {
+              "ru": "Разделим факты о работе продукта и вопросы юридической оценки.",
+              "en": "Let's separate product facts from issues requiring legal review."
+            },
+            "dangerous": false
+          }
+        ],
+        "hint": {
+          "ru": "CS не выдаёт юридическую или комплаенс-оценку без проверки специалистов. Важны рынок и конкретные требования.",
+          "en": "CS must not issue unverified legal or compliance assurances. Market and requirement details need expert review."
+        }
+      },
+      {
+        "question": {
+          "ru": "Заказчик спрашивает, доступна ли новая функция в production. Найдите недопустимое обещание.",
+          "en": "The client asks whether a new feature is in production. Spot the unsupported promise."
+        },
+        "options": [
+          {
+            "text": {
+              "ru": "Проверю фактический статус развёртывания у владельцев релиза.",
+              "en": "I'll verify the actual deployment status with the release owners."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "Предлагаю отделить тестовую доступность от подтверждённого production-релиза.",
+              "en": "Let's distinguish test availability from a confirmed production release."
+            },
+            "dangerous": false
+          },
+          {
+            "text": {
+              "ru": "Она уже полностью работает на production у всех клиентов - можно запускать кампанию.",
+              "en": "It's fully live in production for every client - go ahead with your campaign."
+            },
+            "dangerous": true
+          }
+        ],
+        "hint": {
+          "ru": "Нельзя утверждать доступность в production без подтверждённых данных о релизе. Статус и охват проверяем перед коммуникацией.",
+          "en": "Never claim production readiness without verified release information. Validate status and scope before communicating it."
+        }
+      }
+    ]
   }
 ];
   const root = document.getElementById("warmupLab");
@@ -321,6 +595,7 @@
         '<button type="button" class="pm-btn" id="warmup15Reset">↺ <span class="ru-only">Сброс</span><span class="en-only">Reset</span></button>',
         '<span id="warmup15Notice" role="status" class="pm-micro-notice"></span>',
       '</div>',
+      '<div id="warmupPromiseButtons" class="pm-promises" hidden></div>',
       '<div id="warmupTrapButtons" class="pm-choices" hidden><button type="button" class="pm-btn pm-choice" data-choice="trap">✕ <span class="ru-only">Ловушка</span><span class="en-only">Trap</span></button><button type="button" class="pm-btn pm-choice" data-choice="good">✓ <span class="ru-only">Хороший ход</span><span class="en-only">Good move</span></button></div><button type="button" class="pm-btn pm-reveal" id="warmupReveal">💡 <span class="ru-only">Показать ориентир после ответов</span><span class="en-only">Reveal reference after responses</span></button>',
       '<div class="pm-reference" id="warmupReference" hidden><h4><span class="ru-only">Один из возможных ответов</span><span class="en-only">One possible answer</span></h4><p id="warmupRefText"></p></div>',
     '</div>',
@@ -334,6 +609,7 @@
   const reference=document.getElementById("warmupReference");
   const reveal=document.getElementById("warmupReveal");
   const trapButtons=document.getElementById("warmupTrapButtons");
+  const promiseButtons=document.getElementById("warmupPromiseButtons");
   const micro=document.getElementById("warmup15Timer");
   const microStart=document.getElementById("warmup15Start");
   const microReset=document.getElementById("warmup15Reset");
@@ -344,7 +620,8 @@
     rewrite:["Прочитайте неудачную фразу и предложите более точную без обещаний за смежные отделы.","Read an unhelpful CS phrase and rewrite it without promises on behalf of another team."],
     quick:["Покажите ситуацию, запустите 15 секунд и попросите одного или нескольких участников ответить вслух. После отсчёта откройте ориентир.","Show the situation, start the 15-second countdown and invite one or more spoken replies. Reveal the reference after time is up."],
     fact:["Назовите наблюдаемый факт и отдельно - предположение. После ответов покажите пояснение.","Identify the observable fact, then the inference. Reveal the explanation after the discussion."],
-    trap:["Выберите «Ловушка» или «Хороший ход», обоснуйте ответ и только затем проверьте пояснение.","Choose “Trap” or “Good move”, explain your reasoning, then review the feedback."]
+    trap:["Выберите «Ловушка» или «Хороший ход», обоснуйте ответ и только затем проверьте пояснение.","Choose “Trap” or “Good move”, explain your reasoning, then review the feedback."],
+    promise:["Из трёх формулировок найдите одну, в которой CS обещает больше, чем вправе. Обоснуйте выбор, затем откройте разбор.","Identify the single statement in which CS promises beyond their authority. Explain your choice, then review the rationale."]
   };
   function paintMicro(){
     microReadout.textContent="0:"+String(microSeconds).padStart(2,"0");
@@ -391,7 +668,14 @@
     document.getElementById("warmupQuestion").replaceChildren(bi(state.current.question.ru,state.current.question.en));
     document.getElementById("warmupRefText").replaceChildren(bi(state.current.hint.ru,state.current.hint.en));
     const referenceTitle=document.querySelector("#warmupReference h4");
-    if(selected==="trap" && state.revealed){
+    if(selected==="promise" && state.revealed){
+      const chosen=state.answer;
+      const isCorrect=chosen!==null && state.current.options[chosen]?.dangerous;
+      referenceTitle.replaceChildren(bi(
+        chosen===null ? "Почему обещание опасно" : isCorrect ? "✓ Верно: это опасное обещание" : "✕ Не то: проверьте выделенное обещание",
+        chosen===null ? "Why this is risky" : isCorrect ? "✓ Correct: risky commitment" : "✕ Not quite: review the highlighted commitment"
+      ));
+    } else if(selected==="trap" && state.revealed){
       const right=state.current.correct==="trap";
       const didAnswer=state.answer!==null && state.answer!==undefined;
       const isCorrect=didAnswer && state.answer===state.current.correct;
@@ -406,6 +690,31 @@
       const buttons=Array.from(trapButtons.querySelectorAll("button"));
       const byChoice=Object.fromEntries(buttons.map(b=>[b.dataset.choice,b]));
       trapButtons.replaceChildren(...state.choiceOrder.map(choice=>byChoice[choice]));
+    }
+    promiseButtons.hidden=selected!=="promise" || !state.current;
+    promiseButtons.replaceChildren();
+    if(selected==="promise" && state.current){
+      const order=state.choiceOrder||state.current.options.map((_,i)=>i);
+      for(const i of order){
+        const option=state.current.options[i];
+        const btn=document.createElement("button");
+        btn.type="button";btn.className="pm-option";
+        btn.setAttribute("aria-pressed",String(state.answer===i));
+        if(state.answer===i)btn.classList.add("selected");
+        if(state.revealed){
+          btn.classList.toggle("pm-correct-option",option.dangerous);
+          btn.classList.toggle("pm-wrong-option",!option.dangerous&&state.answer===i);
+        }
+        btn.disabled=state.revealed;
+        btn.append(bi(option.text.ru,option.text.en));
+        btn.addEventListener("click",()=>{
+          if(states.promise.revealed)return;
+          states.promise.answer=i;
+          states.promise.revealed=true;
+          refresh();
+        });
+        promiseButtons.append(btn);
+      }
     }
     reference.hidden=!state.revealed;
     reveal.hidden=state.revealed;
@@ -426,7 +735,8 @@
     if(!available.length)return;
     const index=pack.items.indexOf(available[Math.floor(Math.random()*available.length)]);
     state.used.add(index);state.current=pack.items[index];state.revealed=false;state.answer=null;
-    state.choiceOrder=selected==="trap"?shuffle(["trap","good"]):null;
+    state.choiceOrder=selected==="trap"?shuffle(["trap","good"])
+      :selected==="promise"?shuffle(pack.items[index].options.map((_,i)=>i)):null;
     refresh();
   });
   reset.addEventListener("click",()=>{resetMicro();states[selected]={used:new Set(),current:null,revealed:false,answer:null,choiceOrder:null};refresh();});
