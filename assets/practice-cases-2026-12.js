@@ -324,5 +324,750 @@ window.DecemberPracticeCases = {
       }
     ]
   },
-  "detective": []
+  "detective": [
+    {
+      "id": "dec-lobby-evenings",
+      "kind": "detective",
+      "title": {
+        "ru": "Пустое лобби по вечерам",
+        "en": "Quiet lobby in the evenings"
+      },
+      "context": {
+        "ru": "Оператор говорит: «Ваше лобби вечером пустует. Покер так не вырастет». Период и показатели пока не сверяли. Какие два вопроса помогут понять бизнес-задачу?",
+        "en": "The operator says: “Your lobby is empty in the evenings. Poker will never grow.” The data period and metrics haven't been checked. Which two questions reveal the business need?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "В какие часы, по каким играм и по каким данным вы видите снижение активности?",
+            "en": "Which hours, game formats and data sources show lower activity?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Помогает отделить наблюдение от общего вывода и определить сегмент.",
+            "en": "Separates the observation from a blanket conclusion and identifies the segment."
+          }
+        },
+        {
+          "text": {
+            "ru": "Что должно измениться для игроков, чтобы вы считали вечерний трафик успешным?",
+            "en": "What player outcome would make evening traffic a success for you?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Выявляет критерий успеха за словом «пусто».",
+            "en": "Reveals success criteria behind the word “empty”."
+          }
+        },
+        {
+          "text": {
+            "ru": "Почему вы не купили больше трафика?",
+            "en": "Why didn't you buy more traffic?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Предполагает причину без проверки продукта и аудитории.",
+            "en": "Assumes the cause before validating the product and audience."
+          }
+        },
+        {
+          "text": {
+            "ru": "Может, просто закроем вечерние столы?",
+            "en": "Should we just close the evening tables?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Предлагает решение до понимания поведения игроков и целей.",
+            "en": "Offers a solution before understanding behaviour and goals."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Возможный интерес - удержать игроков в конкретном вечернем сегменте. Сначала сверить данные и критерии, потом обсуждать варианты с ответственными.",
+        "en": "Possible interest: retain players in a specific evening segment. Verify data and success criteria before assessing options with owners."
+      }
+    },
+    {
+      "id": "dec-vip-tables",
+      "kind": "detective",
+      "title": {
+        "ru": "Нужен VIP-стол",
+        "en": "We need a VIP table"
+      },
+      "context": {
+        "ru": "Партнёр требует срочно добавить VIP-стол «для самых ценных игроков», но не уточняет требования. Что спросить до оценки?",
+        "en": "The partner urgently requests a VIP table “for our highest-value players” without a specification. What do you ask before assessment?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "Насколько большая скидка нужна для VIP-сегмента?",
+            "en": "How large a discount does the VIP segment need?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Предполагает коммерческую потребность, которой в запросе нет.",
+            "en": "Assumes a commercial requirement not stated in the request."
+          }
+        },
+        {
+          "text": {
+            "ru": "Какие действия и условия за столом должны быть доступны этой группе игроков?",
+            "en": "Which player actions and table conditions are essential for this segment?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Проясняет функциональный результат, а не ярлык VIP.",
+            "en": "Clarifies the functional outcome rather than the VIP label."
+          }
+        },
+        {
+          "text": {
+            "ru": "Почему другие операторы обходятся без таких столов?",
+            "en": "Why do other operators manage without those tables?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Сравнение обесценивает запрос и не раскрывает критериев.",
+            "en": "A dismissive comparison does not clarify requirements."
+          }
+        },
+        {
+          "text": {
+            "ru": "Какое решение для бизнеса зависит от запуска этого формата и к какому моменту?",
+            "en": "Which business decision depends on launching this format, and by when?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Выявляет внешний дедлайн и критерий решения.",
+            "en": "Reveals the external deadline and decision criterion."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Интерес может быть в обслуживании определённого сегмента, а не именно в названии «VIP-стол». Функционал и ресурсы оцениваются отдельно.",
+        "en": "The interest may be serving a particular segment, not a feature called “VIP table”. Scope and resources require separate assessment."
+      }
+    },
+    {
+      "id": "dec-kyc-friction",
+      "kind": "detective",
+      "title": {
+        "ru": "«KYC мешает конверсии»",
+        "en": "“KYC hurts conversion”"
+      },
+      "context": {
+        "ru": "Клиент требует убрать проверку игроков: «Из-за неё теряем регистрацию». Причинная связь и регуляторные ограничения не изучены. Какие два вопроса полезны?",
+        "en": "The client wants to remove player verification: “It's killing registrations.” Neither causation nor regulatory constraints have been reviewed. Which two questions help?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "На каком шаге воронки, за какой период и по каким сегментам видите потери?",
+            "en": "At which funnel step, period and segments do you see the drop?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Позволяет уточнить факт и масштаб предполагаемой проблемы.",
+            "en": "Helps validate where and how the issue appears."
+          }
+        },
+        {
+          "text": {
+            "ru": "Может, просто отключим KYC для всех?",
+            "en": "Could we simply switch off KYC for everyone?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Нельзя предлагать отключение обязательных проверок без профильной оценки.",
+            "en": "Do not propose disabling required checks without specialist review."
+          }
+        },
+        {
+          "text": {
+            "ru": "Какое изменение опыта игрока вы хотите получить, сохранив необходимые проверки?",
+            "en": "What player experience would you like while keeping required checks in place?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Отделяет бизнес-интерес от недопустимого предположения о решении.",
+            "en": "Separates the business need from an unverified solution."
+          }
+        },
+        {
+          "text": {
+            "ru": "Разве ваши игроки не привыкли к проверкам?",
+            "en": "Aren't your players used to verification?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Вопрос спорит с жалобой и не даёт фактов о воронке.",
+            "en": "The question challenges the complaint without exploring evidence."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Интерес - снизить трение в регистрации. Не следует обещать отмену проверок; сначала подтверждаем этап и причины, затем подключаем профильных владельцев.",
+        "en": "The interest may be reducing registration friction. Do not promise to remove checks; verify the step and causes, then involve relevant owners."
+      }
+    },
+    {
+      "id": "dec-lobby-review",
+      "kind": "detective",
+      "title": {
+        "ru": "«Уберите еженедельный lobby review»",
+        "en": "“Cancel weekly lobby reviews”"
+      },
+      "context": {
+        "ru": "Оператор говорит, что регулярные обзоры лобби отнимают время, а решения всё равно не принимаются. Какие вопросы позволят настроить полезный формат?",
+        "en": "The operator says regular lobby reviews waste time and never lead to decisions. Which questions help redesign the format?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "К каким решениям или изменениям должен приводить такой обзор?",
+            "en": "Which decisions or changes should this review help you make?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Уточняет ожидаемую ценность встречи.",
+            "en": "Clarifies the expected value of the meeting."
+          }
+        },
+        {
+          "text": {
+            "ru": "Вы не хотите обсуждать лобби, потому что не верите нам?",
+            "en": "You don't want to discuss the lobby because you don't trust us, right?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Приписывает мотив и не проверяет реальную проблему.",
+            "en": "Presumes a motive and doesn't test the real issue."
+          }
+        },
+        {
+          "text": {
+            "ru": "Кому должны быть видны риски и кто принимает решение по приоритетам?",
+            "en": "Who needs visibility into risks, and who makes the priority decisions?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Проясняет аудиторию и владельцев решений.",
+            "en": "Identifies stakeholders and decision owners."
+          }
+        },
+        {
+          "text": {
+            "ru": "Можно просто назначить ещё одну встречу вместо этой?",
+            "en": "Can we simply schedule another meeting instead?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Меняет расписание без цели или результата.",
+            "en": "Changes the calendar without clarifying purpose."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Вероятная потребность - короткий инструмент принятия решений по лобби, а не формальный обзор. Можно согласовать критерии и участников.",
+        "en": "Likely interest: a concise decision-making review, not a ceremonial status call. Agree on outcomes and participants."
+      }
+    },
+    {
+      "id": "dec-holiday-coverage",
+      "kind": "detective",
+      "title": {
+        "ru": "Пиковые даты и связь",
+        "en": "Peak-season updates"
+      },
+      "context": {
+        "ru": "Перед пиковым сезоном клиент требует «личную круглосуточную связь с разработчиком», объясняя это прошлой задержкой ответов. Какие вопросы помогут выявить потребность?",
+        "en": "Before a peak season the client demands a personal 24/7 engineering contact, citing past response delays. Which questions reveal the need?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "Какие инциденты и решения требуют уведомления вне обычного времени?",
+            "en": "Which incidents and decisions need updates outside standard hours?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Помогает уточнить критические события и ожидания.",
+            "en": "Clarifies genuinely critical events and expectations."
+          }
+        },
+        {
+          "text": {
+            "ru": "Вы просто хотите, чтобы разработчики отвечали вам быстрее всех?",
+            "en": "You just want engineers to answer you before everyone else, right?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Предполагает конфликт и провоцирует защиту.",
+            "en": "Assumes a conflict and invites defensiveness."
+          }
+        },
+        {
+          "text": {
+            "ru": "Какой срок получения статуса нужен, чтобы вы могли принять своё решение?",
+            "en": "How quickly do you need a status to make your own decision?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Выявляет реальную потребность во времени ответа, не обещая SLA.",
+            "en": "Reveals response expectations without promising an SLA."
+          }
+        },
+        {
+          "text": {
+            "ru": "Можем пообещать вам персональный 24/7-канал без согласования?",
+            "en": "Can we promise a private 24/7 channel without approval?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Неутверждённое обязательство за чужую команду.",
+            "en": "An unapproved commitment on another team's behalf."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Интерес - предсказуемая коммуникация в критические периоды. Каналы и доступность требуют согласования с владельцами, обещать их заранее нельзя.",
+        "en": "The interest is reliable critical-period communication. Coverage and channels need owner approval before any promise."
+      }
+    },
+    {
+      "id": "dec-influencer-feature",
+      "kind": "detective",
+      "title": {
+        "ru": "Фича для рекламной кампании",
+        "en": "Feature for a creator campaign"
+      },
+      "context": {
+        "ru": "Клиент просит новую визуальную механику для кампании с инфлюенсером, но не объясняет критерий успеха. Выберите два вопроса об интересе.",
+        "en": "The client requests a new visual feature for a creator campaign without success criteria. Choose two interest-discovery questions."
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "Какая часть пользовательского пути должна измениться во время кампании?",
+            "en": "Which part of the player journey must change during the campaign?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Выясняет функциональную задачу, а не просто желаемый эффект.",
+            "en": "Finds the functional need behind a creative request."
+          }
+        },
+        {
+          "text": {
+            "ru": "Почему инфлюенсеру не подходит стандартный дизайн?",
+            "en": "Why doesn't the creator like the standard design?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Переходит к вкусу, а не бизнес-результату.",
+            "en": "Focuses on taste rather than business outcomes."
+          }
+        },
+        {
+          "text": {
+            "ru": "Какое решение о проведении кампании зависит от этой механики и к какой дате?",
+            "en": "What campaign decision depends on this feature, and by which date?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Связывает запрос с решением и реальным дедлайном.",
+            "en": "Links the request to a decision and actual deadline."
+          }
+        },
+        {
+          "text": {
+            "ru": "Если функция популярна, почему вы не можете подождать год?",
+            "en": "If the feature is popular, why can't you wait a year?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Спорит со срочностью до выяснения причин.",
+            "en": "Challenges urgency before understanding its cause."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Интерес может быть в понятном player journey в рамках кампании. Объём и сроки оцениваются техническим владельцем после уточнения задачи.",
+        "en": "The interest may be a clear player journey during the campaign. Scope and timing require an owner assessment after clarification."
+      }
+    },
+    {
+      "id": "dec-rake-mismatch",
+      "kind": "detective",
+      "title": {
+        "ru": "«Данные rake не сходятся»",
+        "en": "“Rake figures don't match”"
+      },
+      "context": {
+        "ru": "Финансовая команда оператора видит разные значения rake в двух отчётах и просит «переделать аналитику». Выберите два уточнения.",
+        "en": "The operator's finance team sees different rake figures in two reports and asks to “rebuild analytics.” Choose two useful questions."
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "Какие периоды, фильтры, валюты и определения метрики сравниваются?",
+            "en": "Which periods, filters, currencies and metric definitions are being compared?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Проясняет сопоставимость данных и тип расхождения.",
+            "en": "Clarifies comparability and the type of discrepancy."
+          }
+        },
+        {
+          "text": {
+            "ru": "Почему ваша финансовая команда не проверила отчёт сама?",
+            "en": "Why didn't your finance team validate the report themselves?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Назначает виновного вместо выяснения причины.",
+            "en": "Blames a team instead of exploring the issue."
+          }
+        },
+        {
+          "text": {
+            "ru": "Какое решение сейчас блокирует это расхождение?",
+            "en": "Which decision is this discrepancy blocking?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Выявляет бизнес-импакт и необходимую срочность.",
+            "en": "Identifies business impact and urgency."
+          }
+        },
+        {
+          "text": {
+            "ru": "Давайте сразу подтвердим, что один из отчётов ошибочен?",
+            "en": "Should we immediately confirm one of the reports is wrong?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Делает вывод до сверки определений и исходных данных.",
+            "en": "Draws a conclusion before checking definitions and source data."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Потребность - достоверные данные для финансового решения. До предложения изменений следует сопоставить методологию и источник.",
+        "en": "The need is trustworthy data for a financial decision. Reconcile definitions and sources before proposing changes."
+      }
+    },
+    {
+      "id": "dec-demo-fatigue",
+      "kind": "detective",
+      "title": {
+        "ru": "«Больше никаких демо игр»",
+        "en": "“No more game demos”"
+      },
+      "context": {
+        "ru": "Оператор отказывается от демо новых игр: «У нас уже полно контента». Что выяснить до следующего предложения?",
+        "en": "The operator declines demos of new games: “We already have enough content.” What should you clarify before another proposal?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "Какую задачу должен решать новый контент - удержание, сегмент игроков или другое?",
+            "en": "What should new content accomplish - retention, a player segment or something else?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Выясняет критерий продукта за отказом от демо.",
+            "en": "Identifies product value criteria behind the refusal."
+          }
+        },
+        {
+          "text": {
+            "ru": "Вы точно уверены, что не теряете выгоду?",
+            "en": "Are you really sure you're not missing out?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Создаёт давление без доказательств пользы.",
+            "en": "Creates pressure without showing useful evidence."
+          }
+        },
+        {
+          "text": {
+            "ru": "По каким признакам вы принимаете решение тестировать новую игру?",
+            "en": "Which criteria lead you to trial a new game?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Помогает предложить релевантный формат вместо потока демонстраций.",
+            "en": "Allows a relevant proposal rather than more random demos."
+          }
+        },
+        {
+          "text": {
+            "ru": "Может, просто продолжим присылать все релизы?",
+            "en": "What if we keep sending every release?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Игнорирует явный запрос снизить шум.",
+            "en": "Ignores the request to reduce noise."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Интерес - релевантность и управляемость продуктового предложения, а не отказ от нового контента навсегда.",
+        "en": "The interest is relevance and manageable evaluation, not necessarily a permanent rejection of new content."
+      }
+    },
+    {
+      "id": "dec-integration-campaign",
+      "kind": "detective",
+      "title": {
+        "ru": "Маркетинг опережает интеграцию",
+        "en": "Marketing ahead of integration"
+      },
+      "context": {
+        "ru": "Клиент готовит анонс, хотя часть проверок интеграции остаётся открытой. Просит «дайте окончательную дату уже сегодня». Какие два вопроса помогают принять решение?",
+        "en": "The client is preparing an announcement while integration checks remain open and asks for a final date today. Which two questions help decision-making?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "Какая дата у маркетинговой команды является точкой go/no-go?",
+            "en": "What is marketing's go/no-go decision deadline?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Уточняет срок принятия решения, не равный сроку разработки.",
+            "en": "Distinguishes the decision deadline from delivery timing."
+          }
+        },
+        {
+          "text": {
+            "ru": "Кто принимает решение о запуске и какие проверки для него обязательны?",
+            "en": "Who owns the launch decision, and which checks are mandatory?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Выявляет критерии и ответственных за выпуск.",
+            "en": "Identifies go/no-go criteria and owners."
+          }
+        },
+        {
+          "text": {
+            "ru": "Может, просто сегодня пообещаем дату всем отделам?",
+            "en": "Should we just announce a date to all teams today?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Усиливает риск на фоне открытых проверок.",
+            "en": "Amplifies risk while checks are pending."
+          }
+        },
+        {
+          "text": {
+            "ru": "Почему маркетинг начал раньше техкоманды?",
+            "en": "Why did marketing start before engineering?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Уводит разговор в обвинение вместо решения.",
+            "en": "Shifts focus to blame instead of decision criteria."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Интерес - избежать ошибочного публичного анонса. Нужны подтверждённые контрольные точки и владельцы, а не выдуманная дата запуска.",
+        "en": "The interest is avoiding a premature public announcement. Use verified checkpoints and owners, not an invented launch date."
+      }
+    },
+    {
+      "id": "dec-duplicate-issues",
+      "kind": "detective",
+      "title": {
+        "ru": "Два тикета - один вопрос",
+        "en": "Two tickets, one issue"
+      },
+      "context": {
+        "ru": "Оператор видит разные комментарии в двух тикетах об одной проблеме и говорит: «У вас никто не отвечает за результат». Какие вопросы выявят проблему?",
+        "en": "The operator sees conflicting updates in two tickets about the same issue and says: “Nobody owns the outcome.” Which questions clarify the problem?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "Какое решение вы не можете принять из-за расхождения статусов?",
+            "en": "Which decision is blocked by these conflicting updates?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Уточняет бизнес-влияние несогласованной информации.",
+            "en": "Clarifies business impact of inconsistent information."
+          }
+        },
+        {
+          "text": {
+            "ru": "Не проще ли вам самим выбрать один тикет?",
+            "en": "Wouldn't it be easier for you to pick one ticket?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Перекладывает координацию на клиента.",
+            "en": "Pushes coordination responsibility onto the client."
+          }
+        },
+        {
+          "text": {
+            "ru": "Какая информация должна быть единой для вашей команды: ответственный, статус, следующий шаг?",
+            "en": "What must be consistent for your team: owner, status or next action?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Выявляет критерии прозрачности и коммуникации.",
+            "en": "Clarifies what communication must align."
+          }
+        },
+        {
+          "text": {
+            "ru": "Разве два тикета - такая большая проблема?",
+            "en": "Are two tickets really such a big problem?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Обесценивает претензию вместо устранения путаницы.",
+            "en": "Minimises confusion rather than addressing it."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Интерес - один проверяемый статус и ответственность. Согласуйте владельца и контекст в YouTrack; не обещайте исход задачи.",
+        "en": "The interest is one verifiable status and clear ownership. Align the owner and context in YouTrack without promising the outcome."
+      }
+    },
+    {
+      "id": "dec-ceo-stakeholder",
+      "kind": "detective",
+      "title": {
+        "ru": "«Обсуждать только с CEO»",
+        "en": "“I will only discuss this with your CEO”"
+      },
+      "context": {
+        "ru": "Новый стейкхолдер требует вести все операционные вопросы напрямую с руководством. Причина требования неизвестна. Какие вопросы помогут понять интерес?",
+        "en": "A new stakeholder demands that all operational matters go directly to leadership. The reason is unknown. Which questions reveal the interest?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "Какие решения сейчас требуют участия руководства, а какие можно закрывать на рабочем уровне?",
+            "en": "Which decisions require leadership, and which can be handled operationally?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Разделяет уровни решений и возможную потребность в полномочиях.",
+            "en": "Separates decision levels and potential authority needs."
+          }
+        },
+        {
+          "text": {
+            "ru": "Вы просто не доверяете нашим менеджерам?",
+            "en": "You just don't trust our managers, do you?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Приписывает мотив и провоцирует конфликт.",
+            "en": "Assumes the motive and escalates the tone."
+          }
+        },
+        {
+          "text": {
+            "ru": "Какой информации или полномочий вам сейчас не хватает для решения?",
+            "en": "What information or authority is missing for your decision?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Выясняет, что стоит за запросом об эскалации.",
+            "en": "Clarifies the underlying need for escalation."
+          }
+        },
+        {
+          "text": {
+            "ru": "Вы уверены, что CEO должен заниматься тикетами?",
+            "en": "Are you sure the CEO should deal with tickets?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Спорит об иерархии вместо критерия решения.",
+            "en": "Debates hierarchy instead of decision criteria."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Интерес может быть в скорости решения и доверии к владельцу. Эскалацию не блокируем, но согласуем роли и прозрачный контур коммуникации.",
+        "en": "The interest may be speed and confidence in decision ownership. Don't block escalation; align roles and an accountable communication path."
+      }
+    },
+    {
+      "id": "dec-revenue-only",
+      "kind": "detective",
+      "title": {
+        "ru": "«Показывайте только revenue»",
+        "en": "“Show revenue only”"
+      },
+      "context": {
+        "ru": "Новый руководитель оператора просит убрать остальные разделы QBR: «Меня интересует только выручка». Какие вопросы выявят нужный формат?",
+        "en": "A new operator leader asks to remove all QBR sections except revenue: “Revenue is all I care about.” Which questions reveal the right format?"
+      },
+      "options": [
+        {
+          "text": {
+            "ru": "Какие решения по развитию покера вы принимаете на основе этого отчёта?",
+            "en": "Which poker growth decisions will you make using this report?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Связывает отчёт с управленческими решениями.",
+            "en": "Connects reporting to management decisions."
+          }
+        },
+        {
+          "text": {
+            "ru": "За какой период и какие сопоставимые показатели вам нужны вместе с revenue?",
+            "en": "Which period and comparable metrics do you need alongside revenue?"
+          },
+          "good": true,
+          "feedback": {
+            "ru": "Помогает понять, что делает цифры полезными.",
+            "en": "Clarifies how to make the numbers actionable."
+          }
+        },
+        {
+          "text": {
+            "ru": "Почему вас совсем не интересует продукт?",
+            "en": "Why don't you care about the product at all?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Приписывает отношение к продукту без оснований.",
+            "en": "Assumes the leader doesn't value the product."
+          }
+        },
+        {
+          "text": {
+            "ru": "Может, просто уберём все остальные встречи?",
+            "en": "Should we cancel every other meeting?"
+          },
+          "good": false,
+          "feedback": {
+            "ru": "Меняет процесс до выяснения потребности.",
+            "en": "Changes the process before clarifying the need."
+          }
+        }
+      ],
+      "reveal": {
+        "ru": "Интерес - короткая информация для конкретных решений. Период и метрики нужно сверить; дополнительные разделы - только по ценности для этого контакта.",
+        "en": "The interest is concise information to support specific decisions. Align periods and metrics; include other sections only if valuable to this stakeholder."
+      }
+    }
+  ]
 };
