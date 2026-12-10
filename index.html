@@ -556,6 +556,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/twist-mode.css">
 <link rel="stylesheet" href="assets/practice-modes.css">
+<link rel="stylesheet" href="assets/negotiation-quest.css">
 </head>
 <body data-lang="ru">
 
@@ -606,6 +607,24 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   </div>
 
 
+
+  <section class="practice-hub" id="practiceHub" aria-label="Choose CS practice">
+    <div class="practice-hub-title">
+      <div>
+        <span class="pm-eyebrow"><span class="ru-only">Навигация по Дуэльному клубу</span><span class="en-only">Dueling Club navigation</span></span>
+        <h2><span class="ru-only">Выберите формат практики</span><span class="en-only">Choose your practice format</span></h2>
+        <p><span class="ru-only">Начните с разминки на общем звонке или сразу переходите к практике в breakout-комнатах. Выбор открывает нужную вкладку, ничего не запускает автоматически.</span><span class="en-only">Start with a group warm-up or go straight to breakout-room practice. Your choice opens the relevant tab, without starting any timers automatically.</span></p>
+      </div>
+    </div>
+    <div class="practice-hub-grid">
+      <button type="button" class="practice-hub-choice" onclick="choosePractice('warmup')"><span class="practice-hub-icon">🌤</span><strong><span class="ru-only">Разминка</span><span class="en-only">Warm-up</span></strong><span class="practice-hub-desc"><span class="ru-only">В начале общего звонка · 5 минут</span><span class="en-only">Start of group call · 5 min</span></span></button>
+      <button type="button" class="practice-hub-choice" onclick="choosePractice('promise')"><span class="practice-hub-icon">🚨</span><strong><span class="ru-only">Опасное обещание</span><span class="en-only">Risky promise</span></strong><span class="practice-hub-desc"><span class="ru-only">Быстрая разминка · полномочия CS</span><span class="en-only">Quick warm-up · CS authority</span></span></button>
+      <button type="button" class="practice-hub-choice" onclick="choosePractice('detective')"><span class="practice-hub-icon">🔎</span><strong><span class="ru-only">Детектив интересов</span><span class="en-only">Interest Detective</span></strong><span class="practice-hub-desc"><span class="ru-only">Вопросы и интерес клиента</span><span class="en-only">Questions and client interests</span></span></button>
+      <button type="button" class="practice-hub-choice" onclick="choosePractice('chat')"><span class="practice-hub-icon">💬</span><strong><span class="ru-only">Чат-дуэль</span><span class="en-only">Chat Duel</span></strong><span class="practice-hub-desc"><span class="ru-only">Письменный ответ клиенту</span><span class="en-only">Writing a CS response</span></span></button>
+      <button type="button" class="practice-hub-choice" onclick="choosePractice('quest')"><span class="practice-hub-icon">🧭</span><strong><span class="ru-only">Переговорный квест</span><span class="en-only">Negotiation Quest</span></strong><span class="practice-hub-desc"><span class="ru-only">Три решения с последствиями</span><span class="en-only">Three decisions with consequences</span></span></button>
+      <button type="button" class="practice-hub-choice" onclick="choosePractice('roleplay')"><span class="practice-hub-icon">🤝</span><strong><span class="ru-only">Ролевые сценарии</span><span class="en-only">Roleplay scenarios</span></strong><span class="practice-hub-desc"><span class="ru-only">8 дуэлей · неожиданный поворот</span><span class="en-only">8 duels · unexpected twist</span></span></button>
+    </div>
+  </section>
 
   <div class="sc-tabs">
     <button class="sc-tab" onclick="showScenario('primer',this)">📘 <span class="ru-only">Теория</span><span class="en-only">Theory</span></button>
@@ -752,7 +771,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
     <div class="sc-header">
       <div class="sc-difficulty" style="background:var(--teal-l);color:var(--teal)">🌤 <span class="ru-only">Разминка · общий звонок</span><span class="en-only">Warm-up · group call</span></div>
       <h2><span class="ru-only">Лёгкий старт - 5 минут вместе</span><span class="en-only">Easy start - 5 minutes together</span></h2>
-      <p class="subtitle"><span class="ru-only">Выберите один из четырёх форматов. Участники отвечают вслух до перехода в breakout-комнаты. «Ловушка или хороший ход?» теперь здесь, а не в конце сценариев.</span><span class="en-only">Choose one of four formats. Participants answer aloud before heading into breakout rooms. “Trap or good move?” now lives here, not at the end of scenarios.</span></p>
+      <p class="subtitle"><span class="ru-only">Выберите один из пяти форматов. Участники отвечают на общем звонке до перехода в breakout-комнаты. Здесь же - «Ловушка или хороший ход?» и «Поймай опасное обещание».</span><span class="en-only">Choose one of five formats for the group call before breakout rooms, including “Trap or good move?” and “Spot the risky promise.”</span></p>
     </div>
     <div class="time-budget"><div class="tb-item tb-total" style="flex:1 1 100%"><span class="tb-label">⏱ <span class="ru-only">На общий старт</span><span class="en-only">Group warm-up</span></span><span class="tb-val">5 <span class="ru-only">мин</span><span class="en-only">min</span></span></div></div>
     <div id="warmupLab" aria-label="Rotating warm-up cards"></div>
@@ -763,9 +782,10 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
     <div class="sc-header">
       <div class="sc-difficulty diff-low">🎮 <span class="ru-only">Практика · breakout-комнаты</span><span class="en-only">Practice · breakout rooms</span></div>
       <h2><span class="ru-only">Игровые режимы - выберите навык</span><span class="en-only">Game modes - choose a skill</span></h2>
-      <p class="subtitle"><span class="ru-only">Детектив интересов - анализировать запрос до ответа. Чат-дуэль - составлять короткое сообщение и обсуждать его по критериям. Вместо рейтинга - обмен приёмами после возвращения на общий звонок.</span><span class="en-only">Interest Detective helps you explore a request before responding. Chat Duel trains concise, grounded written replies. No scoring - share effective techniques on the group call.</span></p>
+      <p class="subtitle"><span class="ru-only">Детектив интересов - анализировать запрос. Чат-дуэль - отвечать письменно. Переговорный квест - выбирать действия и видеть последствия. После возвращения делимся приёмами, без рейтинга.</span><span class="en-only">Interest Detective explores the request, Chat Duel trains written replies, and Negotiation Quest shows the consequences of choices. No ranking - share useful techniques on the group call.</span></p>
     </div>
     <div id="gameModesLab" aria-label="Interactive practice modes"></div>
+    <div id="negotiationQuestLab" class="pm-quest-root" hidden aria-label="Negotiation Quest"></div>
     <div class="block" style="margin-top:1rem">
       <div class="block-label">🗣 <span class="ru-only">Общий разбор после breakout-комнат</span><span class="en-only">Group debrief after breakout rooms</span></div>
       <div class="debrief-list">
@@ -2774,6 +2794,22 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 <script>
 // ── TABS ───────────────────────────────────────────────
+function choosePractice(which) {
+  const panel=(which==="warmup"||which==="promise")?"warmup":
+    (which==="roleplay"?"s9":"games");
+  const tab=document.querySelector('.sc-tab[onclick*="\''+panel+'\'"]');
+  if(!tab)return;
+  showScenario(panel,tab);
+  if(which==="promise"){
+    const option=document.querySelector('#warmupPacks [data-pack="promise"]');
+    if(option)option.click();
+  } else if(which==="detective"||which==="chat"||which==="quest"){
+    const option=document.querySelector('#gameModesLab [data-mode="'+which+'"]');
+    if(option)option.click();
+  }
+  const sc=document.getElementById(panel);
+  if(sc)sc.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function showScenario(id, btn) {
   document.querySelectorAll('.sc-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.sc-tab').forEach(b => b.classList.remove('active'));
@@ -4378,6 +4414,7 @@ drawWheel(0);renderHeaderTimer();
 <script src="assets/twist-mode.js" defer></script>
 <script src="assets/warmup-deck.js" defer></script>
 <script src="assets/game-cases-extra.js" defer></script>
+<script src="assets/negotiation-quest.js" defer></script>
 <script src="assets/game-modes.js" defer></script>
 </body>
 </html>
