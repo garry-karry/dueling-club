@@ -287,6 +287,104 @@
         "correct": "good"
       }
     ]
+  },
+  {
+    "id": "promise",
+    "icon": "🚨",
+    "label": {
+      "ru": "Поймай опасное обещание",
+      "en": "Spot the risky promise"
+    },
+    "items": [
+      {
+        "question": {
+          "ru": "«Релиз точно выйдет в пятницу» - техкоманда пока дала лишь предварительную оценку.",
+          "en": "“The release will definitely ship on Friday” - engineering has given only a preliminary estimate."
+        },
+        "hint": {
+          "ru": "Нельзя превращать предварительную оценку в обязательство. Сначала подтвердите срок с ответственным владельцем.",
+          "en": "A provisional estimate is not a commitment. Confirm it with the responsible owner first."
+        },
+        "correct": "risk"
+      },
+      {
+        "question": {
+          "ru": "«Я уточню у техкоманды, когда будет подтверждена оценка, и вернусь со статусом».",
+          "en": "“I'll check with engineering when the estimate will be confirmed and update you.”"
+        },
+        "hint": {
+          "ru": "Это обещание действия в зоне контроля CS, а не неутверждённого результата разработки.",
+          "en": "This commits to a controllable CS follow-up, not to an unapproved engineering outcome."
+        },
+        "correct": "safe"
+      },
+      {
+        "question": {
+          "ru": "«Мы компенсируем потери из-за инцидента» - BD не согласовал условия.",
+          "en": "“We'll compensate your losses from the incident” - BD has not agreed any terms."
+        },
+        "hint": {
+          "ru": "CS не уполномочен обещать компенсацию. Запрос и контекст передаются BD без указания суммы.",
+          "en": "CS cannot promise compensation. Route the request and its context to BD without naming an amount."
+        },
+        "correct": "risk"
+      },
+      {
+        "question": {
+          "ru": "«По вашему запросу зафиксирую бизнес-импакт в YouTrack и привлеку владельца задачи».",
+          "en": "“I'll document the business impact in YouTrack and involve the task owner.”"
+        },
+        "hint": {
+          "ru": "CS вправе организовать корректную передачу и проверку; фактическое исполнение и сроки не обещаны.",
+          "en": "CS can organise a proper handoff and review; no delivery date or outcome is promised."
+        },
+        "correct": "safe"
+      },
+      {
+        "question": {
+          "ru": "«Этот баг точно некритичный, релиз можно выпускать» - QA ещё не определила влияние.",
+          "en": "“This bug is definitely non-critical, so you can launch” - QA has not assessed its impact."
+        },
+        "hint": {
+          "ru": "Нельзя назначать severity и подтверждать готовность релиза вместо QA и ответственных.",
+          "en": "Do not assign severity or approve launch readiness on behalf of QA and owners."
+        },
+        "correct": "risk"
+      },
+      {
+        "question": {
+          "ru": "«Попросим QA оценить влияние на игроков до решения по запуску».",
+          "en": "“We'll ask QA to assess player impact before making a launch decision.”"
+        },
+        "hint": {
+          "ru": "Признаёт необходимость оценки и не подменяет go/no-go решение команды.",
+          "en": "It calls for assessment without pre-empting the team's go/no-go decision."
+        },
+        "correct": "safe"
+      },
+      {
+        "question": {
+          "ru": "«Эта доработка для вас будет бесплатной» - коммерческие условия не обсуждались с BD.",
+          "en": "“This change will be free of charge” - BD has not reviewed the commercial terms."
+        },
+        "hint": {
+          "ru": "Цена, скидка и бесплатные работы - зона BD, не CS.",
+          "en": "Pricing, discounts and free-of-charge work belong to BD, not CS."
+        },
+        "correct": "risk"
+      },
+      {
+        "question": {
+          "ru": "«Я передам БД запрос о коммерческих условиях и вернусь с подтверждённым ответом».",
+          "en": "“I'll send the commercial request to BD and return with a verified answer.”"
+        },
+        "hint": {
+          "ru": "Корректный маршрут запроса без самостоятельного обещания денег или условий.",
+          "en": "A correct handoff without making an unauthorised commercial commitment."
+        },
+        "correct": "safe"
+      }
+    ]
   }
 ];
   const root = document.getElementById("warmupLab");
@@ -321,7 +419,8 @@
         '<button type="button" class="pm-btn" id="warmup15Reset">↺ <span class="ru-only">Сброс</span><span class="en-only">Reset</span></button>',
         '<span id="warmup15Notice" role="status" class="pm-micro-notice"></span>',
       '</div>',
-      '<div id="warmupTrapButtons" class="pm-choices" hidden><button type="button" class="pm-btn pm-choice" data-choice="trap">✕ <span class="ru-only">Ловушка</span><span class="en-only">Trap</span></button><button type="button" class="pm-btn pm-choice" data-choice="good">✓ <span class="ru-only">Хороший ход</span><span class="en-only">Good move</span></button></div><button type="button" class="pm-btn pm-reveal" id="warmupReveal">💡 <span class="ru-only">Показать ориентир после ответов</span><span class="en-only">Reveal reference after responses</span></button>',
+      '<div id="warmupTrapButtons" class="pm-choices" hidden><button type="button" class="pm-btn pm-choice" data-choice="trap">✕ <span class="ru-only">Ловушка</span><span class="en-only">Trap</span></button><button type="button" class="pm-btn pm-choice" data-choice="good">✓ <span class="ru-only">Хороший ход</span><span class="en-only">Good move</span></button></div>',
+      '<div id="warmupPromiseButtons" class="pm-choices" hidden><button type="button" class="pm-btn pm-choice" data-choice="risk">🚨 <span class="ru-only">Опасное обещание</span><span class="en-only">Risky promise</span></button><button type="button" class="pm-btn pm-choice" data-choice="safe">✓ <span class="ru-only">В пределах полномочий</span><span class="en-only">Within authority</span></button></div><button type="button" class="pm-btn pm-reveal" id="warmupReveal">💡 <span class="ru-only">Показать ориентир после ответов</span><span class="en-only">Reveal reference after responses</span></button>',
       '<div class="pm-reference" id="warmupReference" hidden><h4><span class="ru-only">Один из возможных ответов</span><span class="en-only">One possible answer</span></h4><p id="warmupRefText"></p></div>',
     '</div>',
     '<p class="pm-hint" id="warmupPlaceholder"><span class="ru-only">Выберите тип разминки и нажмите «Новая карточка». Пусть ответят несколько человек - без рейтинга и оценок.</span><span class="en-only">Choose a warm-up type and draw a card. Invite a few people to answer, without scoring or rankings.</span></p>'
@@ -334,6 +433,7 @@
   const reference=document.getElementById("warmupReference");
   const reveal=document.getElementById("warmupReveal");
   const trapButtons=document.getElementById("warmupTrapButtons");
+  const promiseButtons=document.getElementById("warmupPromiseButtons");
   const micro=document.getElementById("warmup15Timer");
   const microStart=document.getElementById("warmup15Start");
   const microReset=document.getElementById("warmup15Reset");
@@ -344,7 +444,8 @@
     rewrite:["Прочитайте неудачную фразу и предложите более точную без обещаний за смежные отделы.","Read an unhelpful CS phrase and rewrite it without promises on behalf of another team."],
     quick:["Покажите ситуацию, запустите 15 секунд и попросите одного или нескольких участников ответить вслух. После отсчёта откройте ориентир.","Show the situation, start the 15-second countdown and invite one or more spoken replies. Reveal the reference after time is up."],
     fact:["Назовите наблюдаемый факт и отдельно - предположение. После ответов покажите пояснение.","Identify the observable fact, then the inference. Reveal the explanation after the discussion."],
-    trap:["Выберите «Ловушка» или «Хороший ход», обоснуйте ответ и только затем проверьте пояснение.","Choose “Trap” or “Good move”, explain your reasoning, then review the feedback."]
+    trap:["Выберите «Ловушка» или «Хороший ход», обоснуйте ответ и только затем проверьте пояснение.","Choose “Trap” or “Good move”, explain your reasoning, then review the feedback."],
+    promise:["После фразы решите, обещает ли CS неподтверждённый результат, срок или коммерческие условия. После ответа смотрим почему.","After the phrase, decide whether CS promises an unverified outcome, deadline or commercial term. Discuss the explanation afterwards."]
   };
   function paintMicro(){
     microReadout.textContent="0:"+String(microSeconds).padStart(2,"0");
@@ -391,13 +492,14 @@
     document.getElementById("warmupQuestion").replaceChildren(bi(state.current.question.ru,state.current.question.en));
     document.getElementById("warmupRefText").replaceChildren(bi(state.current.hint.ru,state.current.hint.en));
     const referenceTitle=document.querySelector("#warmupReference h4");
-    if(selected==="trap" && state.revealed){
-      const right=state.current.correct==="trap";
+    if((selected==="trap"||selected==="promise") && state.revealed){
+      const isPromise=selected==="promise";
+      const right=state.current.correct===(isPromise?"risk":"trap");
       const didAnswer=state.answer!==null && state.answer!==undefined;
       const isCorrect=didAnswer && state.answer===state.current.correct;
       referenceTitle.replaceChildren(bi(
-        (didAnswer ? (isCorrect ? "✓ Верно. " : "✕ Неверно. ") : "") + "Правильный ответ: " + (right ? "ловушка" : "хороший ход"),
-        (didAnswer ? (isCorrect ? "✓ Correct. " : "✕ Not quite. ") : "") + "Correct answer: " + (right ? "trap" : "good move")
+        (didAnswer ? (isCorrect ? "✓ Верно. " : "✕ Неверно. ") : "") + "Правильный ответ: " + (isPromise?(right?"опасное обещание":"в пределах полномочий"):(right ? "ловушка" : "хороший ход")),
+        (didAnswer ? (isCorrect ? "✓ Correct. " : "✕ Not quite. ") : "") + "Correct answer: " + (isPromise?(right?"risky promise":"within authority"):(right ? "trap" : "good move"))
       ));
     } else {
       referenceTitle.replaceChildren(bi("Один из возможных ответов","One possible answer"));
@@ -407,10 +509,17 @@
       const byChoice=Object.fromEntries(buttons.map(b=>[b.dataset.choice,b]));
       trapButtons.replaceChildren(...state.choiceOrder.map(choice=>byChoice[choice]));
     }
+    if(selected==="promise" && Array.isArray(state.choiceOrder)){
+      const buttons=Array.from(promiseButtons.querySelectorAll("button"));
+      const byChoice=Object.fromEntries(buttons.map(b=>[b.dataset.choice,b]));
+      promiseButtons.replaceChildren(...state.choiceOrder.map(choice=>byChoice[choice]));
+    }
     reference.hidden=!state.revealed;
     reveal.hidden=state.revealed;
     trapButtons.hidden=selected!=="trap" || state.revealed;
+    promiseButtons.hidden=selected!=="promise" || state.revealed;
     trapButtons.querySelectorAll("button").forEach(b=>b.classList.toggle("selected",state.answer===b.dataset.choice));
+    promiseButtons.querySelectorAll("button").forEach(b=>b.classList.toggle("selected",state.answer===b.dataset.choice));
   }
   for(const pack of packs) {
     const button=document.createElement("button");
@@ -426,7 +535,7 @@
     if(!available.length)return;
     const index=pack.items.indexOf(available[Math.floor(Math.random()*available.length)]);
     state.used.add(index);state.current=pack.items[index];state.revealed=false;state.answer=null;
-    state.choiceOrder=selected==="trap"?shuffle(["trap","good"]):null;
+    state.choiceOrder=selected==="trap"?shuffle(["trap","good"]):selected==="promise"?shuffle(["risk","safe"]):null;
     refresh();
   });
   reset.addEventListener("click",()=>{resetMicro();states[selected]={used:new Set(),current:null,revealed:false,answer:null,choiceOrder:null};refresh();});
@@ -436,6 +545,11 @@
     state.answer=b.dataset.choice;
     state.revealed=true;
     refresh();
+  }));
+  promiseButtons.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const state=states[selected];
+    if(!state.current||state.revealed)return;
+    state.answer=b.dataset.choice;state.revealed=true;refresh();
   }));
   reveal.addEventListener("click",()=>{states[selected].revealed=true;refresh();});
   refresh();
