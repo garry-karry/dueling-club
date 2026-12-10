@@ -556,6 +556,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/twist-mode.css">
 <link rel="stylesheet" href="assets/practice-modes.css">
+<link rel="stylesheet" href="assets/practice-home.css">
 </head>
 <body data-lang="ru">
 
@@ -608,10 +609,11 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 
   <div class="sc-tabs">
-    <button class="sc-tab" onclick="showScenario('primer',this)">📘 <span class="ru-only">Теория</span><span class="en-only">Theory</span></button>
-    <button class="sc-tab active" onclick="showScenario('warmup',this)">🌤 <span class="ru-only">Разминка — лёгкий старт</span><span class="en-only">Warm-up — easy start</span></button>
-    <button class="sc-tab" onclick="showScenario('games',this)">🎮 <span class="ru-only">Игровые режимы</span><span class="en-only">Game modes</span></button>
-    <button class="sc-tab" onclick="showScenario('s9',this)"><span class="ru-only">Сценарий 1 - Язык обязательств: «так когда?»</span><span class="en-only">Scenario 1 - Language of commitments: “so when?”</span></button>
+    <button class="sc-tab active" data-practice-target="home" onclick="showScenario('home',this)">🏠 <span class="ru-only">Выбрать практику</span><span class="en-only">Choose practice</span></button>
+    <button class="sc-tab" data-practice-target="primer" onclick="showScenario('primer',this)">📘 <span class="ru-only">Теория</span><span class="en-only">Theory</span></button>
+    <button class="sc-tab" data-practice-target="warmup" onclick="showScenario('warmup',this)">🌤 <span class="ru-only">Разминка — лёгкий старт</span><span class="en-only">Warm-up — easy start</span></button>
+    <button class="sc-tab" data-practice-target="games" onclick="showScenario('games',this)">🎮 <span class="ru-only">Игровые режимы</span><span class="en-only">Game modes</span></button>
+    <button class="sc-tab" data-practice-target="s9" onclick="showScenario('s9',this)"><span class="ru-only">Сценарий 1 - Язык обязательств: «так когда?»</span><span class="en-only">Scenario 1 - Language of commitments: “so when?”</span></button>
     <button class="sc-tab" onclick="showScenario('s10',this)"><span class="ru-only">Сценарий 2 - Плохие новости: релиз сдвигается</span><span class="en-only">Scenario 2 - Bad news: the release slips</span></button>
     <button class="sc-tab" onclick="showScenario('s11',this)"><span class="ru-only">Сценарий 3 - Доверие: после инцидента</span><span class="en-only">Scenario 3 - Trust: after an incident</span></button>
     <button class="sc-tab" onclick="showScenario('s12',this)"><span class="ru-only">Сценарий 4 - CS как продукт: «зачем нам AM?»</span><span class="en-only">Scenario 4 - CS as a product: “why do we need an AM?”</span></button>
@@ -619,7 +621,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
     <button class="sc-tab" onclick="showScenario('s14',this)"><span class="ru-only">Сценарий 6 - Токсичный клиент: Манипулятор</span><span class="en-only">Scenario 6 - Toxic client: the Manipulator</span></button>
     <button class="sc-tab" onclick="showScenario('s15',this)"><span class="ru-only">Сценарий 7 - Удержание: пауза вместо закрытия</span><span class="en-only">Scenario 7 - Retention: a pause instead of closing</span></button>
     <button class="sc-tab" onclick="showScenario('s16',this)"><span class="ru-only">Сценарий 8 - Конфронтация: идеальный релиз</span><span class="en-only">Scenario 8 - Confrontation: the perfect release</span></button>
-    <button class="sc-tab" onclick="showScenario('generator',this)">🎲 <span class="ru-only">Генератор своего сценария</span><span class="en-only">Build-your-own Generator</span></button>
+    <button class="sc-tab" data-practice-target="generator" onclick="showScenario('generator',this)">🎲 <span class="ru-only">Генератор своего сценария</span><span class="en-only">Build-your-own Generator</span></button>
   </div>
 
   <!-- PAIRING TOOL (timer now lives in the header) -->
@@ -680,6 +682,48 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
       </div>
     </div>
 
+  </div>
+
+
+  <div class="sc-panel active" id="home">
+    <div class="sc-header">
+      <div class="sc-difficulty diff-low">🏠 <span class="ru-only">Навигатор по практике Customer Success</span><span class="en-only">Customer Success practice navigator</span></div>
+      <h2><span class="ru-only">Что тренируем сегодня?</span><span class="en-only">What will we practise today?</span></h2>
+      <p class="subtitle"><span class="ru-only">В начале общего звонка - разминка, затем в breakout-комнатах - выбранная активность и общий разбор. Можно открыть любой режим независимо от остальных.</span><span class="en-only">Start with a group warm-up, continue with a chosen breakout-room activity, then regroup to reflect. All modes work independently.</span></p>
+    </div>
+    <div class="practice-home-grid">
+      <button type="button" class="practice-home-card" onclick="openPractice('warmup')">
+        <span class="practice-home-icon">🌤</span><span class="practice-home-name"><span class="ru-only">Разминка</span><span class="en-only">Warm-up</span></span>
+        <span class="practice-home-meta"><span class="ru-only">Общий звонок · около 5 минут</span><span class="en-only">Group call · about 5 min</span></span>
+        <span class="practice-home-desc"><span class="ru-only">Пять наборов коротких заданий, включая «Поймай опасное обещание».</span><span class="en-only">Five short practice sets, including “Spot the risky promise”.</span></span>
+      </button>
+      <button type="button" class="practice-home-card" onclick="openPractice('games','detective')">
+        <span class="practice-home-icon">🔎</span><span class="practice-home-name"><span class="ru-only">Детектив интересов</span><span class="en-only">Interest Detective</span></span>
+        <span class="practice-home-meta"><span class="ru-only">Breakout · 23-минутная сессия или свободно</span><span class="en-only">Breakout · 23-min session or free play</span></span>
+        <span class="practice-home-desc"><span class="ru-only">Выяснить интерес клиента за заявленной позицией; 12 случайных кейсов.</span><span class="en-only">Reveal the client's interest behind their stated position; 12 random cases.</span></span>
+      </button>
+      <button type="button" class="practice-home-card" onclick="openPractice('games','chat')">
+        <span class="practice-home-icon">💬</span><span class="practice-home-name"><span class="ru-only">Чат-дуэль</span><span class="en-only">Chat Duel</span></span>
+        <span class="practice-home-meta"><span class="ru-only">Breakout · 23-минутная сессия или свободно</span><span class="en-only">Breakout · 23-min session or free play</span></span>
+        <span class="practice-home-desc"><span class="ru-only">Написать ответ клиенту, затем разобрать формулировки; 12 кейсов.</span><span class="en-only">Draft a client response and review the wording; 12 cases.</span></span>
+      </button>
+      <button type="button" class="practice-home-card" onclick="openPractice('games','quest')">
+        <span class="practice-home-icon">🧭</span><span class="practice-home-name"><span class="ru-only">Переговорный квест</span><span class="en-only">Negotiation Quest</span></span>
+        <span class="practice-home-meta"><span class="ru-only">Breakout · 7-10 минут на квест</span><span class="en-only">Breakout · 7-10 min per quest</span></span>
+        <span class="practice-home-desc"><span class="ru-only">Три разветвляющихся кейса: каждое решение меняет ответ заказчика и финал.</span><span class="en-only">Three branching cases: every decision changes the client's reply and the outcome.</span></span>
+      </button>
+      <button type="button" class="practice-home-card" onclick="openPractice('s9')">
+        <span class="practice-home-icon">⚔️</span><span class="practice-home-name"><span class="ru-only">Ролевые сценарии</span><span class="en-only">Roleplay scenarios</span></span>
+        <span class="practice-home-meta"><span class="ru-only">Breakout · 20 минут</span><span class="en-only">Breakout · 20 min</span></span>
+        <span class="practice-home-desc"><span class="ru-only">Восемь существующих переговорных сцен с ролями, наблюдателем и «Неожиданным поворотом».</span><span class="en-only">Eight established scenarios with roles, observer prompts and Unexpected Twist.</span></span>
+      </button>
+      <button type="button" class="practice-home-card" onclick="openPractice('generator')">
+        <span class="practice-home-icon">🎲</span><span class="practice-home-name"><span class="ru-only">Свой сценарий</span><span class="en-only">Build a scenario</span></span>
+        <span class="practice-home-meta"><span class="ru-only">Создать вводную для пары или тройки</span><span class="en-only">Create a new roleplay brief</span></span>
+        <span class="practice-home-desc"><span class="ru-only">Собрать новую ситуацию на основе игровых параметров.</span><span class="en-only">Generate a new scenario from the available parameters.</span></span>
+      </button>
+    </div>
+    <p class="practice-home-footnote"><span class="ru-only">Нужны определения моделей? Откройте вкладку «Теория». Вопросы обсуждаем по конкретным действиям, без личных оценок.</span><span class="en-only">Need a refresher? Open the Theory tab. Discuss concrete actions, never rank colleagues.</span></p>
   </div>
 
   <!-- ════ WARM-UP (easy start, before the real cases) ════ -->
@@ -748,11 +792,11 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
     </div>
   </div>
 
-  <div class="sc-panel active" id="warmup">
+  <div class="sc-panel" id="warmup">
     <div class="sc-header">
       <div class="sc-difficulty" style="background:var(--teal-l);color:var(--teal)">🌤 <span class="ru-only">Разминка · общий звонок</span><span class="en-only">Warm-up · group call</span></div>
       <h2><span class="ru-only">Лёгкий старт - 5 минут вместе</span><span class="en-only">Easy start - 5 minutes together</span></h2>
-      <p class="subtitle"><span class="ru-only">Выберите один из четырёх форматов. Участники отвечают вслух до перехода в breakout-комнаты. «Ловушка или хороший ход?» теперь здесь, а не в конце сценариев.</span><span class="en-only">Choose one of four formats. Participants answer aloud before heading into breakout rooms. “Trap or good move?” now lives here, not at the end of scenarios.</span></p>
+      <p class="subtitle"><span class="ru-only">Выберите один из пяти форматов. Участники отвечают вслух до перехода в breakout-комнаты. «Ловушка или хороший ход?» теперь здесь, а не в конце сценариев.</span><span class="en-only">Choose one of five formats. Participants answer aloud before heading into breakout rooms. “Trap or good move?” now lives here, not at the end of scenarios.</span></p>
     </div>
     <div class="time-budget"><div class="tb-item tb-total" style="flex:1 1 100%"><span class="tb-label">⏱ <span class="ru-only">На общий старт</span><span class="en-only">Group warm-up</span></span><span class="tb-val">5 <span class="ru-only">мин</span><span class="en-only">min</span></span></div></div>
     <div id="warmupLab" aria-label="Rotating warm-up cards"></div>
@@ -2774,6 +2818,19 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
 <script>
 // ── TABS ───────────────────────────────────────────────
+function openPractice(target,submode){
+  const button=document.querySelector('.sc-tab[data-practice-target="'+target+'"]');
+  if(!button)return;
+  showScenario(target,button);
+  if(target==='games'){
+    if(submode==='quest' && window.DuelingQuest)window.DuelingQuest.open();
+    else {
+      if(window.DuelingQuest)window.DuelingQuest.close();
+      const selector=document.querySelector('#gameModesLab [data-mode="'+submode+'"]');
+      if(selector)selector.click();
+    }
+  }
+}
 function showScenario(id, btn) {
   document.querySelectorAll('.sc-panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.sc-tab').forEach(b => b.classList.remove('active'));
@@ -2784,7 +2841,7 @@ function showScenario(id, btn) {
   setTimerFor(id);
   // Hide the pairing/randomizer tool entirely on the warmup tab — it's a group activity there
   const toolsPanel = document.querySelector('.tools-panel');
-  if (toolsPanel) toolsPanel.style.display = (id === 'warmup' || id === 'primer' || id === 'games') ? 'none' : '';
+  if (toolsPanel) toolsPanel.style.display = (id === 'home' || id === 'warmup' || id === 'primer' || id === 'games') ? 'none' : '';
   // Re-render randomizer pair if already picked — mode may have changed
   if (currentPair.cs) renderPair();
   // Update hint text
@@ -2869,7 +2926,7 @@ function loadPhases(){
   renderPhase(); renderHeaderTimer();
 }
 function setTimerFor(id){
-  if(timerRunning || id==='primer') return;
+  if(timerRunning || id==='primer' || id==='home') return;
   const sel=document.getElementById('htMinutesSelect');
   if(id==='warmup' || id==='games'){
     sel.value=id==='warmup'?'5':'7';
@@ -4379,5 +4436,6 @@ drawWheel(0);renderHeaderTimer();
 <script src="assets/warmup-deck.js" defer></script>
 <script src="assets/game-cases-extra.js" defer></script>
 <script src="assets/game-modes.js" defer></script>
+<script src="assets/negotiation-quest.js" defer></script>
 </body>
 </html>
